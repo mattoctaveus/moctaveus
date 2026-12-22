@@ -1,1 +1,143 @@
 name: Automatically Update GitHub Projects
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/update-projects.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-projects:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Update project tables
+        run: |
+          python3 <<'PYTHON'
+          import json
+          import urllib.request
+          import html
+          from pathlib import Path
+
+          username = "mattoctaveus"
+          excluded = {"moctaveus", "mattoctaveus"}
+          repositories = {}
+          page = 1
+
+          while True:
+              url = (
+                  f"https://api.github.com/users/{username}/repos"
+                  f"?type=owner&sort=pushed&per_page=100&page={page}"
+              )
+
+              request = urllib.request.Request(
+                  url,
+                  headers={
+                      "User-Agent": "Portfolio-Updater",
+                      "Accept": "application/vnd.github+json"
+                  }
+              )
+
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  batch = json.load(response)
+
+              for repo in batch:
+                  if repo["name"].lower() in excluded:
+                      continue
+                  if repo["private"] or repo["fork"] or repo["archived"]:
+                      continue
+
+                  repositories[repo["id"]] = repo
+
+              if len(batch) < 100:
+                  break
+
+              page += 1
+
+          projects = [
+              "| Project | Description & Results | Technologies |",
+              "| --- | --- | --- |"
+          ]
+
+          activity = [
+              "| Project | Latest Commit |",
+              "| --- | --- |"
+          ]
+
+          def clean(value):
+              return html.escape(value).replace("|", "&#124;").replace("\n", " ")
+
+          for repo in repositories.values():
+              name = repo["name"]
+              link = repo["html_url"]
+              title = name.replace("-", " ")
+
+              description = clean(
+                  repo["description"] or "No description provided"
+              )
+
+              language = clean(
+                  repo["language"] or "Not specified"
+              )
+
+              badge = (
+                  f"![Last Commit](https://img.shields.io/"
+                  f"github/last-commit/{username}/{name})"
+              )
+
+              projects.append(
+                  f"| [{title}]({link}) | {description} | {language} |"
+              )
+
+              activity.append(
+                  f"| {title} | {badge} |"
+              )
+
+          path = Path("README.md")
+          readme = path.read_text(encoding="utf-8")
+
+          def update_section(content, section, rows):
+              start = f"<!-- {section}:START -->"
+              end = f"<!-- {section}:END -->"
+
+              if content.count(start) != 1 or content.count(end) != 1:
+                  raise ValueError(f"Missing or duplicate markers: {section}")
+
+              before, remaining = content.split(start, 1)
+              _, after = remaining.split(end, 1)
+
+              return (
+                  before + start + "\n\n"
+                  + "\n".join(rows)
+                  + "\n\n" + end + after
+              )
+
+          readme = update_section(readme, "PROJECTS", projects)
+          readme = update_section(readme, "ACTIVITY", activity)
+
+          path.write_text(readme, encoding="utf-8")
+          PYTHON
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+
+          if git diff --cached --quiet; then
+            echo "Everything is up to date"
+          else
+            git commit -m "Automatically update projects and activity"
+            git push
+          fi
