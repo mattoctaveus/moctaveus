@@ -29,15 +29,17 @@ My interests span the full workflow: exploring data, building predictive models,
 | [Credit Data Analysis](https://github.com/mattoctaveus/desenvolve01.github.io) | Exploratory data analysis of customer credit information using data processing and visualization techniques. | Python, Pandas, NumPy, Matplotlib, Google Colab |
 | [Invoice Calculator](https://github.com/mattoctaveus/Invoice-calculator) | Application designed to simplify invoice calculations. | ![Language](https://img.shields.io/github/languages/top/mattoctaveus/Invoice-calculator) |
 
+## 🚀 Featured Projects
+
+<!-- PROJECTS:START -->
+
+<!-- PROJECTS:END -->
+
 ### 📈 Project Activity
 
-| Project | Latest Commit |
-| --- | --- |
-| Canadian Fraud and Cybercrime Analysis | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/Canadian-Fraud-And-Cybercrime-Analysis) |
-| MyBudget | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/MyBudget) |
-| MyBudget – Refactored | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/MyBudget-02-Refactored) |
-| Credit Data Analysis | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/desenvolve01.github.io) |
-| Invoice Calculator | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/Invoice-calculator) |
+<!-- ACTIVITY:START -->
+
+<!-- ACTIVITY:END -->
 
 ## 🛠️ Technologies & Tools
 
