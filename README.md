@@ -19,20 +19,23 @@ My interests span the full workflow: exploring data, building predictive models,
 - **Backend Development** : Developing APIs and application logic.
 - **Full-Stack Development** : Connecting user interfaces, backend services, and databases.
 - **Database Design & Management** :  Organizing, querying, and maintaining data.
-
-<!--
-OPTIONAL: Replace these examples with your real projects.
-Remove this opening comment and the closing comment to show the section.
-
-## 🚀 Featured Projects
+  ## 🚀 Featured Projects
 
 | Project | Description & Results | Technologies |
 | --- | --- | --- |
-| [PROJECT_NAME](https://github.com/YOUR_USERNAME/REPOSITORY_NAME) | Describe the problem you solved and the result. | List the tools you used. |
-| [PROJECT_NAME](https://github.com/YOUR_USERNAME/REPOSITORY_NAME) | Describe the problem you solved and the result. | List the tools you used. |
-| [PROJECT_NAME](https://github.com/YOUR_USERNAME/REPOSITORY_NAME) | Describe the problem you solved and the result. | List the tools you used. |
+| [MyBudget](https://github.com/mattoctaveus/MyBudget) | Budget management application for tracking income, expenses, savings, and financial transactions. | C#, ![Language](https://img.shields.io/github/languages/top/mattoctaveus/MyBudget) |
+| [MyBudget – Refactored](https://github.com/mattoctaveus/MyBudget-02-Refactored) | Refactored version of the MyBudget application, focusing on code organization and maintainability. | ![Language](https://img.shields.io/github/languages/top/mattoctaveus/MyBudget-02-Refactored) |
+| [Credit Data Analysis](https://github.com/mattoctaveus/desenvolve01.github.io) | Exploratory data analysis of customer credit information using data processing and visualization techniques. | Python, Pandas, NumPy, Matplotlib, Google Colab |
+| [Invoice Calculator](https://github.com/mattoctaveus/Invoice-calculator) | Application designed to simplify invoice calculations. | ![Language](https://img.shields.io/github/languages/top/mattoctaveus/Invoice-calculator) |
 
--->
+### 📈 Project Activity
+
+| Project | Latest Commit |
+| --- | --- |
+| MyBudget | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/MyBudget) |
+| MyBudget – Refactored | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/MyBudget-02-Refactored) |
+| Credit Data Analysis | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/desenvolve01.github.io) |
+| Invoice Calculator | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/Invoice-calculator) |
 
 ## 🛠️ Technologies & Tools
 
