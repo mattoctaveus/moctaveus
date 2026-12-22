@@ -14,11 +14,11 @@ My interests span the full workflow: exploring data, building predictive models,
 
 ## 🎯 What I Work On
 
-- **Data Analysis & Visualization** — Exploring datasets and communicating insights through charts and dashboards.
-- **Machine Learning** — Building and evaluating predictive models.
-- **Backend Development** — Developing APIs and application logic.
-- **Full-Stack Development** — Connecting user interfaces, backend services, and databases.
-- **Database Design & Management** — Organizing, querying, and maintaining data.
+- **Data Analysis & Visualization** : Exploring datasets and communicating insights through charts and dashboards.
+- **Machine Learning** : Building and evaluating predictive models.
+- **Backend Development** : Developing APIs and application logic.
+- **Full-Stack Development** : Connecting user interfaces, backend services, and databases.
+- **Database Design & Management** :  Organizing, querying, and maintaining data.
 
 <!--
 OPTIONAL: Replace these examples with your real projects.
