@@ -23,6 +23,7 @@ My interests span the full workflow: exploring data, building predictive models,
 
 | Project | Description & Results | Technologies |
 | --- | --- | --- |
+| [Canadian Fraud and Cybercrime Analysis](https://github.com/mattoctaveus/Canadian-Fraud-And-Cybercrime-Analysis) | Canadian fraud and cybercrime data analysis and dashboard visualization. | Python, ![Language](https://img.shields.io/github/languages/top/mattoctaveus/Canadian-Fraud-And-Cybercrime-Analysis) |
 | [MyBudget](https://github.com/mattoctaveus/MyBudget) | Budget management application for tracking income, expenses, savings, and financial transactions. | C#, ![Language](https://img.shields.io/github/languages/top/mattoctaveus/MyBudget) |
 | [MyBudget – Refactored](https://github.com/mattoctaveus/MyBudget-02-Refactored) | Refactored version of the MyBudget application, focusing on code organization and maintainability. | ![Language](https://img.shields.io/github/languages/top/mattoctaveus/MyBudget-02-Refactored) |
 | [Credit Data Analysis](https://github.com/mattoctaveus/desenvolve01.github.io) | Exploratory data analysis of customer credit information using data processing and visualization techniques. | Python, Pandas, NumPy, Matplotlib, Google Colab |
