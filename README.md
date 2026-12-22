@@ -33,11 +33,43 @@ My interests span the full workflow: exploring data, building predictive models,
 
 <!-- PROJECTS:START -->
 
+| Project | Description & Results | Technologies |
+| --- | --- | --- |
+| [MyBudget](https://github.com/mattoctaveus/MyBudget) | **MyBudget – C# Project**  Developed a budget management application using C# to track income, expenses, and savings, manage financial transactions, and improve personal budget planning. | C# |
+| [final_project_01](https://github.com/mattoctaveus/final_project_01) | No description provided | Jupyter Notebook |
+| [desenvolve01.github.io](https://github.com/mattoctaveus/desenvolve01.github.io) | No description provided | Jupyter Notebook |
+| [oneChangeCurso](https://github.com/mattoctaveus/oneChangeCurso) | No description provided | CSS |
+| [aula02.github.io](https://github.com/mattoctaveus/aula02.github.io) | No description provided | JavaScript |
+| [app planeta completo](https://github.com/mattoctaveus/app-planeta-completo) | No description provided | Dart |
+| [app calculadora completo](https://github.com/mattoctaveus/app-calculadora-completo) | No description provided | Dart |
+| [app jogo da velha octa](https://github.com/mattoctaveus/app-jogo-da-velha-octa) | No description provided | Dart |
+| [app calculadora02](https://github.com/mattoctaveus/app-calculadora02) | No description provided | Dart |
+| [app calculadora digital](https://github.com/mattoctaveus/app-calculadora-digital) | No description provided | Dart |
+| [project01 app layout](https://github.com/mattoctaveus/project01-app-layout) | No description provided | Dart |
+| [projeto carona.github.io](https://github.com/mattoctaveus/projeto-carona.github.io) | No description provided | Python |
+| [projeto carona01](https://github.com/mattoctaveus/projeto-carona01) | No description provided | Not specified |
+
 <!-- PROJECTS:END -->
 
 ### 📈 Project Activity
 
 <!-- ACTIVITY:START -->
+
+| Project | Latest Commit |
+| --- | --- |
+| MyBudget | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/MyBudget) |
+| final_project_01 | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/final_project_01) |
+| desenvolve01.github.io | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/desenvolve01.github.io) |
+| oneChangeCurso | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/oneChangeCurso) |
+| aula02.github.io | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/aula02.github.io) |
+| app planeta completo | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-planeta-completo) |
+| app calculadora completo | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora-completo) |
+| app jogo da velha octa | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-jogo-da-velha-octa) |
+| app calculadora02 | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora02) |
+| app calculadora digital | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora-digital) |
+| project01 app layout | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/project01-app-layout) |
+| projeto carona.github.io | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/projeto-carona.github.io) |
+| projeto carona01 | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/projeto-carona01) |
 
 <!-- ACTIVITY:END -->
 
