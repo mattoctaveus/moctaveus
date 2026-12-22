@@ -33,6 +33,7 @@ My interests span the full workflow: exploring data, building predictive models,
 
 | Project | Latest Commit |
 | --- | --- |
+| Canadian Fraud and Cybercrime Analysis | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/Canadian-Fraud-And-Cybercrime-Analysis) |
 | MyBudget | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/MyBudget) |
 | MyBudget – Refactored | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/MyBudget-02-Refactored) |
 | Credit Data Analysis | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/desenvolve01.github.io) |
