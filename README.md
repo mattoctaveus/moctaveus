@@ -88,11 +88,11 @@ Remove this opening comment and the closing comment to show the section.
 
 ### ⭐ GitHub Stats
 
-![Matthieu's GitHub Stats](https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&theme=github_dark&hide_border=true)
+![Matthieu's GitHub Stats](https://github-readme-stats.vercel.app/api?username=mattoctaveus&show_icons=true&theme=github_dark&hide_border=true)
 
 ### 🔥 Contribution Streak
 
-[![GitHub Streak](https://streak-stats.demolab.com/?user=YOUR_USERNAME&theme=github-dark-blue&hide_border=true)](https://github.com/DenverCoder1/github-readme-streak-stats)
+[![GitHub Streak](https://streak-stats.demolab.com/?user=mattoctaveus&theme=github-dark-blue&hide_border=true)](https://github.com/DenverCoder1/github-readme-streak-stats)
 
 ### 💻 Languages Across My Repositories
 
@@ -100,7 +100,8 @@ Remove this opening comment and the closing comment to show the section.
 
 <!-- Language statistics reflect repository code, not proficiency. -->
 
-[Explore my repositories →](https://github.com/mattoctaveus/moctaveus?tab=repositories)
+[Explore my repositories →](https://github.com/mattoctaveus?tab=repositories)
+
 ## 🤝 Let's Connect
 
 Interested in discussing **data science, machine learning, or web development**?
