@@ -2,9 +2,11 @@
 
 ### Data Scientist & Data Analyst | Full-Stack & Backend Developer
 
-I am passionate about using **data, analytics, machine learning, and software development** to build intelligent solutions and scalable applications.
+I am a multidisciplinary technology professional focused on the intersection of Data Science, Machine Learning, and Software Development.
 
-My interests span the full workflow: exploring data, building predictive models, designing APIs, and developing web applications.
+My technical focus encompasses the entire development lifecycle, including exploratory data analysis, statistical modelling, predictive analytics, database design, RESTful API development, and full stack application development.
+
+I am committed to transforming complex data into actionable insights and developing intelligent, secure, scalable, and accessible applications that address real world challenges, enhance operational efficiency, and support strategic decisions through data and analytics.
 
 ## 📬 Connect with Me
 
