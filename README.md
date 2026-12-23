@@ -1,12 +1,10 @@
 # Hi, I'm Matthieu 👋
 
-### Data Scientist & Data Analyst | Full-Stack & Backend Developer
+### Data Scientist | Data Analyst | Full-Stack Developer | Machine Learning | Backend Systems & API Development | 
 
-I am a multidisciplinary technology professional focused on the intersection of Data Science, Machine Learning, and Software Development.
-
-My technical focus encompasses the entire development lifecycle, including exploratory data analysis, statistical modelling, predictive analytics, database design, RESTful API development, and full stack application development.
-
-I am committed to transforming complex data into actionable insights and developing intelligent, secure, scalable, and accessible applications that address real world challenges, enhance operational efficiency, and support strategic decisions through data and analytics.
+I am a technology professional focused on Data Science, Machine Learning, and Software Development.
+My technical focus encompasses data analytics, statistical modelling, predictive analytics, database design, API development, and full stack development.
+I am committed to transforming complex data into actionable insights and developing secure, scalable, and reliable software solutions that address business challenges and support strategic decision making.
 
 ## 📬 Connect with Me
 
