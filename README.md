@@ -1,6 +1,6 @@
 # Hi, I'm Matthieu 👋
 
-### Data Scientist | Data Analyst | Full-Stack Developer | Machine Learning | Backend Systems & API Development | 
+### Data Scientist | Data Analyst | Full-Stack Developer | Machine Learning | Backend Systems & API Development |
 
 I am a technology professional focused on Data Science, Machine Learning, and Software Development.
 My technical focus encompasses data analytics, statistical modelling, predictive analytics, database design, API development, and full stack development.
@@ -19,7 +19,8 @@ I am committed to transforming complex data into actionable insights and develop
 - **Backend Development** : Developing APIs and application logic.
 - **Full-Stack Development** : Connecting user interfaces, backend services, and databases.
 - **Database Design & Management** :  Organizing, querying, and maintaining data.
-  ## 🚀 Featured Projects
+
+## 🚀 Featured Projects
 
 | Project | Description & Results | Technologies |
 | --- | --- | --- |
@@ -29,7 +30,7 @@ I am committed to transforming complex data into actionable insights and develop
 | [Credit Data Analysis](https://github.com/mattoctaveus/desenvolve01.github.io) | Exploratory data analysis of customer credit information using data processing and visualization techniques. | Python, Pandas, NumPy, Matplotlib, Google Colab |
 | [Invoice Calculator](https://github.com/mattoctaveus/Invoice-calculator) | Application designed to simplify invoice calculations. | ![Language](https://img.shields.io/github/languages/top/mattoctaveus/Invoice-calculator) |
 
-## 🚀 Featured Projects
+## My Projects
 
 <!-- PROJECTS:START -->
 
@@ -49,18 +50,11 @@ I am committed to transforming complex data into actionable insights and develop
 | [projeto carona.github.io](https://github.com/mattoctaveus/projeto-carona.github.io) | No description provided | Python |
 | [projeto carona01](https://github.com/mattoctaveus/projeto-carona01) | No description provided | Not specified |
 
-## My Projects
-
-<!-- PROJECTS:START -->
-
 <!-- PROJECTS:END -->
-
 
 ## Latest Project Activity
 
 <!-- ACTIVITY:START -->
-
-<!-- ACTIVITY:END -->
 
 | Project | Latest Commit | Last Push (UTC) |
 | --- | --- | --- |
@@ -114,7 +108,7 @@ I am committed to transforming complex data into actionable insights and develop
 
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 
 ### 🗄️ Databases
