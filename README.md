@@ -49,11 +49,18 @@ I am committed to transforming complex data into actionable insights and develop
 | [projeto carona.github.io](https://github.com/mattoctaveus/projeto-carona.github.io) | No description provided | Python |
 | [projeto carona01](https://github.com/mattoctaveus/projeto-carona01) | No description provided | Not specified |
 
+## My Projects
+
+<!-- PROJECTS:START -->
+
 <!-- PROJECTS:END -->
 
-### 📈 Project Activity
+
+## Latest Project Activity
 
 <!-- ACTIVITY:START -->
+
+<!-- ACTIVITY:END -->
 
 | Project | Latest Commit | Last Push (UTC) |
 | --- | --- | --- |
