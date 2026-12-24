@@ -1,122 +1,459 @@
-# Hi, I'm Matthieu 👋
+name: Automatically Update GitHub Projects
 
-### Data Scientist | Data Analyst | Full-Stack Developer | Machine Learning | Backend Systems & API Development |
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
 
-I am a technology professional focused on Data Science, Machine Learning, and Software Development.
-My technical focus encompasses data analytics, statistical modelling, predictive analytics, database design, API development, and full stack development.
-I am committed to transforming complex data into actionable insights and developing secure, scalable, and reliable software solutions that address business challenges and support strategic decision making.
+  workflow_dispatch:
 
-## 📬 Connect with Me
+  repository_dispatch:
+    types:
+      - project-updated
 
-[![Email](https://img.shields.io/badge/Email-Contact_Me-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:matt.octaveus@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-View_Profile-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/matthieu-o-55a7811ba/)
-[![Discord](https://img.shields.io/badge/Discord-Connect-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/1307036529104781352)
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/update-projects.yml"
+      - "README.md"
 
-## 🎯 What I Work On
+permissions:
+  contents: write
 
-- **Data Analysis & Visualization** : Exploring datasets and communicating insights through charts and dashboards.
-- **Machine Learning** : Building and evaluating predictive models.
-- **Backend Development** : Developing APIs and application logic.
-- **Full-Stack Development** : Connecting user interfaces, backend services, and databases.
-- **Database Design & Management** : Organizing, querying, and maintaining data.
+concurrency:
+  group: update-github-projects
+  cancel-in-progress: false
 
-## 🚀 Project Portfolio
+jobs:
+  update-projects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
 
-A collection of public and private software development, data science, machine learning, and application development projects, organized by the most recent repository activity.
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
 
-Private repository source code remains access-restricted.
+      - name: Generate project portfolio
+        env:
+          REPO_METADATA_TOKEN: ${{ secrets.REPO_METADATA_TOKEN }}
+          PUBLISH_PRIVATE_METADATA: ${{ vars.PUBLISH_PRIVATE_METADATA }}
 
-<!-- PROJECTS:START -->
+        run: |
+          python3 <<'PYTHON'
 
-| Project | Visibility | Description & Results | Technologies & Languages | Last Push (UTC) |
-| --- | --- | --- | --- | --- |
-| FinalProjectHumber | Private (manual) | Layered employee and department assignment REST API. 31 automated tests and 45 Postman assertions passed. | C#, ASP.NET Core, .NET 10, EF Core, SQL Server, Swagger, xUnit, Postman | 2026-12-24 |
-| [MyBudget](https://github.com/mattoctaveus/MyBudget) | Public | &#42;&#42;MyBudget – C# Project&#42;&#42; Developed a budget management application using C# to track income, expenses, and savings, manage financial transactions, and improve personal budget planning. | C# | 2026-10-30 10:22 |
-| [final&#95;project&#95;01](https://github.com/mattoctaveus/final_project_01) | Public | Description not provided | Jupyter Notebook | 2026-08-13 20:58 |
-| [Credit Data Analysis](https://github.com/mattoctaveus/desenvolve01.github.io) | Public | Exploratory data analysis of customer credit information using data processing and visualization techniques. | Python, Pandas, NumPy, Matplotlib, Google Colab, Jupyter Notebook | 2025-08-03 16:30 |
-| [oneChangeCurso](https://github.com/mattoctaveus/oneChangeCurso) | Public | Description not provided | CSS, HTML | 2025-02-27 15:30 |
-| [aula02.github.io](https://github.com/mattoctaveus/aula02.github.io) | Public | Description not provided | JavaScript, HTML | 2025-02-04 00:12 |
-| [app-planeta-completo](https://github.com/mattoctaveus/app-planeta-completo) | Public | Description not provided | Dart, Nix, HTML, Kotlin | 2025-02-04 00:01 |
-| [app-calculadora-completo](https://github.com/mattoctaveus/app-calculadora-completo) | Public | Description not provided | Dart, Nix, HTML, Kotlin | 2025-01-31 13:17 |
-| [app-jogo-da-velha-octa](https://github.com/mattoctaveus/app-jogo-da-velha-octa) | Public | Description not provided | Dart, Nix, HTML, Kotlin | 2024-12-14 00:40 |
-| [app-calculadora02](https://github.com/mattoctaveus/app-calculadora02) | Public | Description not provided | Dart, Nix, HTML, Kotlin | 2024-12-12 16:37 |
-| [app-calculadora-digital](https://github.com/mattoctaveus/app-calculadora-digital) | Public | Description not provided | Dart, Nix, HTML, Kotlin | 2024-12-11 22:55 |
-| [project01-app-layout](https://github.com/mattoctaveus/project01-app-layout) | Public | Description not provided | Dart, Nix, HTML, Kotlin | 2024-12-10 15:22 |
-| [projeto-carona.github.io](https://github.com/mattoctaveus/projeto-carona.github.io) | Public | Description not provided | Python | 2024-12-06 11:14 |
-| [projeto-carona01](https://github.com/mattoctaveus/projeto-carona01) | Public | Description not provided | Not specified | 2024-12-02 15:36 |
+          import html
+          import json
+          import os
 
-<!-- PROJECTS:END -->
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from urllib.parse import quote, urlencode
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
 
-## 🛠️ Technologies & Tools
+          # GitHub account configuration
+          username = "mattoctaveus"
 
-### 💻 Programming Languages
+          # Exclude profile repositories
+          excluded = {
+              "mattoctaveus",
+              "moctaveus"
+          }
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![SQL](https://img.shields.io/badge/SQL-025E8C?style=for-the-badge)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge)
-![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+          # Validate authentication
+          token = os.environ.get("REPO_METADATA_TOKEN", "")
 
-### 📊 Data Science & Analytics
+          if not token:
+              raise SystemExit(
+                  "Missing REPO_METADATA_TOKEN repository secret."
+              )
 
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
-![Excel](https://img.shields.io/badge/Excel-217346?style=for-the-badge)
-![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge)
+          # Confirm authorization to publish private metadata
+          if os.environ.get(
+              "PUBLISH_PRIVATE_METADATA", ""
+          ).lower() != "true":
 
-### ⚙️ Backend Development
+              raise SystemExit(
+                  "Set PUBLISH_PRIVATE_METADATA to true "
+                  "to approve publishing private project metadata."
+              )
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![REST APIs](https://img.shields.io/badge/REST_APIs-005571?style=for-the-badge)
+          # GitHub API headers
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "Portfolio-Updater"
+          }
 
-### 🌐 Frontend Development
+          # Secure GitHub API requests
+          def github(path, params=None):
 
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+              url = "https://api.github.com" + path
 
-### 🗄️ Databases
+              if params:
+                  url += "?" + urlencode(params)
 
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+              request = Request(url, headers=headers)
 
-### 🔧 Development Tools
+              try:
+                  with urlopen(
+                      request,
+                      timeout=30
+                  ) as response:
 
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+                      return json.load(response)
 
-## 📊 GitHub Activity
+              except HTTPError as error:
 
-### ⭐ GitHub Stats
+                  raise RuntimeError(
+                      f"GitHub API returned HTTP {error.code}"
+                  ) from None
 
-![Matthieu's GitHub Stats](https://github-readme-stats.vercel.app/api?username=mattoctaveus&show_icons=true&theme=github_dark&hide_border=true)
+          # Retrieve all owned public and private repositories
+          repositories = {}
+          page = 1
 
-### 🔥 Contribution Streak
+          while True:
 
-[![GitHub Streak](https://streak-stats.demolab.com/?user=mattoctaveus&theme=github-dark-blue&hide_border=true)](https://github.com/DenverCoder1/github-readme-streak-stats)
+              batch = github("/user/repos", {
+                  "visibility": "all",
+                  "affiliation": "owner",
+                  "sort": "pushed",
+                  "direction": "desc",
+                  "per_page": 100,
+                  "page": page
+              })
 
-### 💻 Languages Across My Repositories
+              if not isinstance(batch, list):
+                  raise RuntimeError(
+                      "Unexpected GitHub repository response."
+                  )
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=mattoctaveus&layout=compact&theme=github_dark&hide_border=true)
+              for repo in batch:
 
-<!-- Language statistics reflect repository code, not proficiency. -->
+                  if repo["owner"]["login"].lower() != username.lower():
+                      continue
 
-[Explore my repositories →](https://github.com/mattoctaveus?tab=repositories)
+                  if repo["name"].lower() in excluded:
+                      continue
 
-## 🤝 Let's Connect
+                  # Prevent duplicate repositories
+                  repositories[repo["id"]] = repo
 
-Interested in discussing **data science, machine learning, or web development**?
+              if len(batch) < 100:
+                  break
 
-Reach out through [email](mailto:matt.octaveus@gmail.com), [LinkedIn](https://www.linkedin.com/in/matthieu-o-55a7811ba/), or [Discord](https://discord.com/users/1307036529104781352).
+              page += 1
+
+          if not repositories:
+              raise RuntimeError(
+                  "No projects returned. "
+                  "Check token owner and repository permissions."
+              )
+
+          # Preserve existing project descriptions and technologies
+          details = {
+
+              "canadian-fraud-and-cybercrime-analysis": (
+                  "Canadian Fraud and Cybercrime Analysis",
+                  "Canadian fraud and cybercrime data analysis "
+                  "and dashboard visualization.",
+                  ["Python"]
+              ),
+
+              "mybudget": (
+                  "MyBudget",
+                  "Budget management application for tracking "
+                  "income, expenses, savings, and financial transactions.",
+                  ["C#"]
+              ),
+
+              "mybudget-02-refactored": (
+                  "MyBudget – Refactored",
+                  "Refactored budget management application, "
+                  "focusing on code organization and maintainability.",
+                  []
+              ),
+
+              "desenvolve01.github.io": (
+                  "Credit Data Analysis",
+                  "Exploratory analysis of customer credit information "
+                  "using data processing and visualization techniques.",
+                  [
+                      "Python",
+                      "Pandas",
+                      "NumPy",
+                      "Matplotlib",
+                      "Google Colab"
+                  ]
+              ),
+
+              "invoice-calculator": (
+                  "Invoice Calculator",
+                  "Application designed to simplify invoice calculations.",
+                  []
+              ),
+
+              "finalprojecthumber": (
+                  "FinalProjectHumber",
+                  "Layered employee and department assignment REST API. "
+                  "Verified 31 automated tests and 45 Postman assertions passed.",
+                  [
+                      "C#",
+                      "ASP.NET Core",
+                      ".NET 10",
+                      "EF Core",
+                      "SQL Server",
+                      "Swagger",
+                      "xUnit",
+                      "Postman"
+                  ]
+              )
+          }
+
+          # Protect Markdown formatting
+          def clean(value):
+
+              text = html.escape(
+                  " ".join(str(value).split())
+              )
+
+              replacements = {
+                  "\\": "&#92;",
+                  "|": "&#124;",
+                  "[": "&#91;",
+                  "]": "&#93;",
+                  "*": "&#42;",
+                  "_": "&#95;",
+                  "`": "&#96;",
+                  "~": "&#126;",
+                  "@": "&#64;"
+              }
+
+              for old, new in replacements.items():
+                  text = text.replace(old, new)
+
+              return text
+
+          # Convert GitHub dates into UTC
+          def parse_date(value):
+
+              if not value:
+                  return datetime.min.replace(
+                      tzinfo=timezone.utc
+                  )
+
+              return datetime.fromisoformat(
+                  value.replace("Z", "+00:00")
+              ).astimezone(timezone.utc)
+
+          def format_date(value):
+
+              if not value:
+                  return "Not available"
+
+              return parse_date(value).strftime(
+                  "%Y-%m-%d %H:%M"
+              )
+
+          # Sort newest projects first
+          sorted_repos = sorted(
+              repositories.values(),
+              key=lambda repo: parse_date(
+                  repo.get("pushed_at")
+              ),
+              reverse=True
+          )
+
+          # Create one professional portfolio table
+          rows = [
+              "| Project | Visibility | Description & Results | Technologies & Languages | Last Push (UTC) |",
+              "| --- | --- | --- | --- | --- |"
+          ]
+
+          counts = {
+              "Public": 0,
+              "Private": 0
+          }
+
+          language_fallbacks = 0
+
+          for repo in sorted_repos:
+
+              name = repo["name"]
+              name_key = name.lower()
+
+              title, fallback_description, known_tech = details.get(
+                  name_key,
+                  (name, "", [])
+              )
+
+              description = (
+                  repo.get("description")
+                  or fallback_description
+                  or "Description not provided"
+              )
+
+              # Identify repository visibility
+              private = bool(repo.get("private"))
+
+              visibility = "Private" if private else "Public"
+
+              counts[visibility] += 1
+
+              visibility_label = (
+                  "🔒 Private"
+                  if private
+                  else "🌐 Public"
+              )
+
+              if repo.get("fork"):
+                  visibility_label += " · Fork"
+
+              if repo.get("archived"):
+                  visibility_label += " · Archived"
+
+              encoded_name = quote(name, safe="")
+
+              # Private repositories have no public clickable link
+              project_cell = clean(title)
+
+              # Public repositories remain clickable
+              if not private:
+
+                  project_cell = (
+                      f"[{project_cell}]"
+                      f"(https://github.com/{username}/{encoded_name})"
+                  )
+
+              # Retrieve actual repository languages
+              tech = list(known_tech)
+
+              try:
+
+                  languages = github(
+                      f"/repos/{username}/{encoded_name}/languages"
+                  )
+
+                  if not isinstance(languages, dict):
+                      raise RuntimeError(
+                          "Unexpected language response."
+                      )
+
+                  tech.extend(
+                      sorted(
+                          languages,
+                          key=languages.get,
+                          reverse=True
+                      )
+                  )
+
+              except RuntimeError:
+
+                  language_fallbacks += 1
+
+              # Primary programming language fallback
+              if repo.get("language"):
+                  tech.append(repo["language"])
+
+              # Prevent duplicate technologies
+              unique_tech = {}
+
+              for technology in tech:
+
+                  unique_tech.setdefault(
+                      technology.casefold(),
+                      technology
+                  )
+
+              technology_cell = (
+                  ", ".join(unique_tech.values())
+                  or "Not specified"
+              )
+
+              # Add repository to the portfolio table
+              rows.append(
+                  f"| {project_cell} "
+                  f"| {clean(visibility_label)} "
+                  f"| {clean(description)} "
+                  f"| {clean(technology_cell)} "
+                  f"| {format_date(repo.get('pushed_at'))} |"
+              )
+
+          # Read profile README
+          path = Path("README.md")
+
+          readme = path.read_text(
+              encoding="utf-8"
+          )
+
+          start = "<!-- PROJECTS:START -->"
+          end = "<!-- PROJECTS:END -->"
+
+          # Validate README markers
+          if readme.count(start) != 1 or readme.count(end) != 1:
+
+              raise ValueError(
+                  "Missing or duplicate PROJECTS markers."
+              )
+
+          first = readme.index(start)
+          last = readme.index(end)
+
+          if last <= first:
+
+              raise ValueError(
+                  "Invalid PROJECTS marker order."
+              )
+
+          # Update only the project portfolio section
+          updated = (
+              readme[:first]
+              + start
+              + "\n\n"
+              + "\n".join(rows)
+              + "\n\n"
+              + end
+              + readme[last + len(end):]
+          )
+
+          path.write_text(
+              updated,
+              encoding="utf-8"
+          )
+
+          # Display execution results without exposing credentials
+          print(f"Public projects: {counts['Public']}")
+          print(f"Private projects: {counts['Private']}")
+          print(f"Total projects: {len(sorted_repos)}")
+          print(f"Language lookup fallbacks: {language_fallbacks}")
+
+          print("Project portfolio generated successfully.")
+
+          PYTHON
+
+      - name: Commit and push portfolio
+        run: |
+
+          git config user.name "github-actions[bot]"
+
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+
+          if git diff --cached --quiet; then
+
+            echo "Everything is up to date."
+
+          else
+
+            git commit -m "Automatically update GitHub project portfolio"
+
+            git push origin main
+
+            echo "GitHub portfolio updated successfully."
+
+          fi
