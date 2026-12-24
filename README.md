@@ -1,45 +1,78 @@
 # Hi, I'm Matthieu 👋
 
-### Data Science | Machine Learning | Full-Stack Development | Backend Engineering
+### Data Scientist | Data Analyst | Full-Stack Developer | Machine Learning | Backend Systems & API Development |
 
-I develop data-driven software solutions that combine data analytics,
-machine learning, database management, and application development.
+I am a technology professional focused on Data Science, Machine Learning, and Software Development.
+My technical focus encompasses data analytics, statistical modelling, predictive analytics, database design, API development, and full stack development.
+I am committed to transforming complex data into actionable insights and developing secure, scalable, and reliable software solutions that address business challenges and support strategic decision making.
 
-My focus is on building reliable APIs, scalable applications, and
-analytical solutions that transform complex information into actionable
-insights and address real-world business challenges.
+## 📬 Connect with Me
 
-## 🎯 Areas of Expertise
+[![Email](https://img.shields.io/badge/Email-Contact_Me-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:matt.octaveus@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-View_Profile-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/matthieu-o-55a7811ba/)
+[![Discord](https://img.shields.io/badge/Discord-Connect-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/1307036529104781352)
 
-- **Data Science & Analytics:** Statistical modelling, exploratory data analysis, predictive analytics, and data visualization.
-- **Machine Learning:** Building, training, and evaluating predictive models.
-- **Backend Engineering:** REST API development, application architecture, dependency injection, and database integration.
-- **Full-Stack Development:** Developing responsive user interfaces and connecting them to backend services.
-- **Software Quality:** Automated testing, debugging, code refactoring, and version control.
+## 🎯 What I Work On
+
+- **Data Analysis & Visualization** : Exploring datasets and communicating insights through charts and dashboards.
+- **Machine Learning** : Building and evaluating predictive models.
+- **Backend Development** : Developing APIs and application logic.
+- **Full-Stack Development** : Connecting user interfaces, backend services, and databases.
+- **Database Design & Management** :  Organizing, querying, and maintaining data.
 
 ## 🚀 Featured Projects
 
-<!-- FEATURED:START -->
-
-| Project | Description & Technical Achievements | Technologies |
+| Project | Description & Results | Technologies |
 | --- | --- | --- |
-| [Canadian Fraud and Cybercrime Analysis](https://github.com/mattoctaveus/Canadian-Fraud-And-Cybercrime-Analysis) | Canadian fraud and cybercrime data analysis, exploratory analysis, and dashboard visualization. | Python, Data Analytics |
-| [FinalProjectHumber](https://github.com/mattoctaveus/FinalProjectHumber) | Layered employee and department management REST API with temporary assignments, business rule validation, database migrations, 31 passing automated tests, and 45 successful Postman assertions. | C#, ASP.NET Core, .NET 10, EF Core, SQL Server, xUnit, Postman |
-| [MyBudget](https://github.com/mattoctaveus/MyBudget) | Budget management application for tracking income, expenses, savings, and financial transactions. | C# |
-| [MyBudget – Refactored](https://github.com/mattoctaveus/MyBudget-02-Refactored) | Refactored budget management application focused on software architecture, code organization, and maintainability. | C#, Software Refactoring |
-| [Credit Data Analysis](https://github.com/mattoctaveus/desenvolve01.github.io) | Exploratory analysis of customer credit information using statistical analysis, data processing, and visualization techniques. | Python, Pandas, NumPy, Matplotlib, Google Colab |
-| [Invoice Calculator](https://github.com/mattoctaveus/Invoice-calculator) | Application designed to simplify invoice calculations and improve calculation efficiency. | ![Language](https://img.shields.io/github/languages/top/mattoctaveus/Invoice-calculator) |
+| [Canadian Fraud and Cybercrime Analysis](https://github.com/mattoctaveus/Canadian-Fraud-And-Cybercrime-Analysis) | Canadian fraud and cybercrime data analysis and dashboard visualization. | Python, ![Language](https://img.shields.io/github/languages/top/mattoctaveus/Canadian-Fraud-And-Cybercrime-Analysis) |
+| [MyBudget](https://github.com/mattoctaveus/MyBudget) | Budget management application for tracking income, expenses, savings, and financial transactions. | C#, ![Language](https://img.shields.io/github/languages/top/mattoctaveus/MyBudget) |
+| [MyBudget – Refactored](https://github.com/mattoctaveus/MyBudget-02-Refactored) | Refactored version of the MyBudget application, focusing on code organization and maintainability. | ![Language](https://img.shields.io/github/languages/top/mattoctaveus/MyBudget-02-Refactored) |
+| [Credit Data Analysis](https://github.com/mattoctaveus/desenvolve01.github.io) | Exploratory data analysis of customer credit information using data processing and visualization techniques. | Python, Pandas, NumPy, Matplotlib, Google Colab |
+| [Invoice Calculator](https://github.com/mattoctaveus/Invoice-calculator) | Application designed to simplify invoice calculations. | ![Language](https://img.shields.io/github/languages/top/mattoctaveus/Invoice-calculator) |
 
-<!-- FEATURED:END -->
-
-## 📂 Other Projects & Latest Activity
+## My Projects
 
 <!-- PROJECTS:START -->
 
-| Project | Description | Primary Language | Last Push (UTC) |
-| --- | --- | --- | --- |
+| Project | Description & Results | Primary Language |
+| --- | --- | --- |
+| [MyBudget](https://github.com/mattoctaveus/MyBudget) | **MyBudget – C# Project**  Developed a budget management application using C# to track income, expenses, and savings, manage financial transactions, and improve personal budget planning. | C# |
+| [final project 01](https://github.com/mattoctaveus/final_project_01) | No description provided | Jupyter Notebook |
+| [desenvolve01.github.io](https://github.com/mattoctaveus/desenvolve01.github.io) | No description provided | Jupyter Notebook |
+| [oneChangeCurso](https://github.com/mattoctaveus/oneChangeCurso) | No description provided | CSS |
+| [aula02.github.io](https://github.com/mattoctaveus/aula02.github.io) | No description provided | JavaScript |
+| [app planeta completo](https://github.com/mattoctaveus/app-planeta-completo) | No description provided | Dart |
+| [app calculadora completo](https://github.com/mattoctaveus/app-calculadora-completo) | No description provided | Dart |
+| [app jogo da velha octa](https://github.com/mattoctaveus/app-jogo-da-velha-octa) | No description provided | Dart |
+| [app calculadora02](https://github.com/mattoctaveus/app-calculadora02) | No description provided | Dart |
+| [app calculadora digital](https://github.com/mattoctaveus/app-calculadora-digital) | No description provided | Dart |
+| [project01 app layout](https://github.com/mattoctaveus/project01-app-layout) | No description provided | Dart |
+| [projeto carona.github.io](https://github.com/mattoctaveus/projeto-carona.github.io) | No description provided | Python |
+| [projeto carona01](https://github.com/mattoctaveus/projeto-carona01) | No description provided | Not specified |
 
 <!-- PROJECTS:END -->
+
+## Latest Project Activity
+
+<!-- ACTIVITY:START -->
+
+| Project | Latest Commit | Last Push (UTC) |
+| --- | --- | --- |
+| [MyBudget](https://github.com/mattoctaveus/MyBudget) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/MyBudget) | 2026-10-30 10:22 |
+| [final project 01](https://github.com/mattoctaveus/final_project_01) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/final_project_01) | 2026-08-13 20:58 |
+| [desenvolve01.github.io](https://github.com/mattoctaveus/desenvolve01.github.io) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/desenvolve01.github.io) | 2025-08-03 16:30 |
+| [oneChangeCurso](https://github.com/mattoctaveus/oneChangeCurso) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/oneChangeCurso) | 2025-02-27 15:30 |
+| [aula02.github.io](https://github.com/mattoctaveus/aula02.github.io) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/aula02.github.io) | 2025-02-04 00:12 |
+| [app planeta completo](https://github.com/mattoctaveus/app-planeta-completo) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-planeta-completo) | 2025-02-04 00:01 |
+| [app calculadora completo](https://github.com/mattoctaveus/app-calculadora-completo) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora-completo) | 2025-01-31 13:17 |
+| [app jogo da velha octa](https://github.com/mattoctaveus/app-jogo-da-velha-octa) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-jogo-da-velha-octa) | 2024-12-14 00:40 |
+| [app calculadora02](https://github.com/mattoctaveus/app-calculadora02) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora02) | 2024-12-12 16:37 |
+| [app calculadora digital](https://github.com/mattoctaveus/app-calculadora-digital) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora-digital) | 2024-12-11 22:55 |
+| [project01 app layout](https://github.com/mattoctaveus/project01-app-layout) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/project01-app-layout) | 2024-12-10 15:22 |
+| [projeto carona.github.io](https://github.com/mattoctaveus/projeto-carona.github.io) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/projeto-carona.github.io) | 2024-12-06 11:14 |
+| [projeto carona01](https://github.com/mattoctaveus/projeto-carona01) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/projeto-carona01) | 2024-12-02 15:36 |
+
+<!-- ACTIVITY:END -->
 
 ## 🛠️ Technologies & Tools
 
@@ -63,11 +96,8 @@ insights and address real-world business challenges.
 ![Excel](https://img.shields.io/badge/Excel-217346?style=for-the-badge)
 ![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge)
 
-### ⚙️ Backend Engineering
+### ⚙️ Backend Development
 
-![.NET](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![Entity Framework Core](https://img.shields.io/badge/Entity_Framework_Core-68217A?style=for-the-badge)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
@@ -83,31 +113,20 @@ insights and address real-world business challenges.
 
 ### 🗄️ Databases
 
-![SQL Server](https://img.shields.io/badge/Microsoft_SQL_Server-CC2927?style=for-the-badge)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 
-### 🧪 Testing & API Documentation
-
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![xUnit](https://img.shields.io/badge/xUnit-512BD4?style=for-the-badge)
-![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
-![Integration Testing](https://img.shields.io/badge/Integration_Testing-2E7D32?style=for-the-badge)
-![Unit Testing](https://img.shields.io/badge/Unit_Testing-1565C0?style=for-the-badge)
-
-### 🔧 Development & Automation Tools
+### 🔧 Development Tools
 
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-![Visual Studio](https://img.shields.io/badge/Visual_Studio-5C2D91?style=for-the-badge)
 ![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-## 📊 GitHub Statistics
+## 📊 GitHub Activity
 
-### ⭐ GitHub Performance
+### ⭐ GitHub Stats
 
 ![Matthieu's GitHub Stats](https://github-readme-stats.vercel.app/api?username=mattoctaveus&show_icons=true&theme=github_dark&hide_border=true)
 
@@ -121,13 +140,10 @@ insights and address real-world business challenges.
 
 <!-- Language statistics reflect repository code, not proficiency. -->
 
-[Explore all my repositories](https://github.com/mattoctaveus?tab=repositories)
+[Explore my repositories →](https://github.com/mattoctaveus?tab=repositories)
 
-## 🤝 Connect with Me
+## 🤝 Let's Connect
 
-I welcome opportunities to collaborate on data science, machine learning,
-software engineering, and application development projects.
+Interested in discussing **data science, machine learning, or web development**?
 
-[![Email](https://img.shields.io/badge/Email-Contact_Me-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:matt.octaveus@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-View_Profile-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/matthieu-o-55a7811ba/)
-[![Discord](https://img.shields.io/badge/Discord-Connect-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/1307036529104781352)
+Reach out through [email](mailto:matt.octaveus@gmail.com), [LinkedIn](https://www.linkedin.com/in/matthieu-o-55a7811ba/), or [Discord](https://discord.com/users/1307036529104781352).
