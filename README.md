@@ -35,7 +35,7 @@ Private repository source code remains access-restricted.
 | FinalProjectHumber | 🔒 Private | Layered employee and department assignment REST API. 31 automated tests and 45 Postman assertions passed. | C#, ASP.NET Core, .NET 10, EF Core, SQL Server, Swagger, xUnit, Postman | 2026-12-24 |
 | [MyBudget](https://github.com/mattoctaveus/MyBudget) | 🌐 Public | &#42;&#42;MyBudget – C# Project&#42;&#42; Developed a budget management application using C# to track income, expenses, and savings, manage financial transactions, and improve personal budget planning. | C# | 2026-10-30 10:22 |
 | [final&#95;project&#95;01](https://github.com/mattoctaveus/final_project_01) | 🌐 Public | Description not provided | Jupyter Notebook | 2026-08-13 20:58 |
-| [Credit Data Analysis](https://github.com/mattoctaveus/desenvolve01.github.io) | 🌐 Public | Exploratory analysis of customer credit information using data processing and visualization techniques. | Python, Pandas, NumPy, Matplotlib, Google Colab, Jupyter Notebook | 2025-08-03 16:30 |
+| [Credit Data Analysis](https://github.com/mattoctaveus/desenvolve01.github.io) | 🌐 Public | Exploratory data analysis of customer credit information using data processing and visualization techniques. | Python, Pandas, NumPy, Matplotlib, Google Colab, Jupyter Notebook | 2025-08-03 16:30 |
 | [oneChangeCurso](https://github.com/mattoctaveus/oneChangeCurso) | 🌐 Public | Description not provided | CSS, HTML | 2025-02-27 15:30 |
 | [aula02.github.io](https://github.com/mattoctaveus/aula02.github.io) | 🌐 Public | Description not provided | JavaScript, HTML | 2025-02-04 00:12 |
 | [app-planeta-completo](https://github.com/mattoctaveus/app-planeta-completo) | 🌐 Public | Description not provided | Dart, Nix, HTML, Kotlin | 2025-02-04 00:01 |
@@ -46,6 +46,12 @@ Private repository source code remains access-restricted.
 | [project01-app-layout](https://github.com/mattoctaveus/project01-app-layout) | 🌐 Public | Description not provided | Dart, Nix, HTML, Kotlin | 2024-12-10 15:22 |
 | [projeto-carona.github.io](https://github.com/mattoctaveus/projeto-carona.github.io) | 🌐 Public | Description not provided | Python | 2024-12-06 11:14 |
 | [projeto-carona01](https://github.com/mattoctaveus/projeto-carona01) | 🌐 Public | Description not provided | Not specified | 2024-12-02 15:36 |
+| MyBudget-02-Refactored | 🔒 Private | Refactored version of the MyBudget application, focusing on code organization and maintainability. | Not specified | Not available |
+| BankSolution | 🔒 Private | Description not provided | Not specified | Not available |
+| conditionalLogic | 🔒 Private | Description not provided | Not specified | Not available |
+| Canadian-Fraud-And-Cybercrime-Analysis | 🔒 Private | Canadian fraud and cybercrime data analysis and dashboard visualization. | Python | Not available |
+| Labs-Activities&#95;-C | 🔒 Private | Description not provided | Not specified | Not available |
+| Invoice-calculator | 🔒 Private | Application designed to simplify invoice calculations. | Not specified | Not available |
 
 <!-- PROJECTS:END -->
 
