@@ -2,142 +2,319 @@ name: Automatically Update GitHub Projects
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    # Refresh every 15 minutes
+    - cron: "7,22,37,52 * * * *"
+
   workflow_dispatch:
+
+  repository_dispatch:
+    types:
+      - project-updated
+
   push:
     branches:
       - main
     paths:
       - ".github/workflows/update-projects.yml"
+      - "README.md"
 
 permissions:
   contents: write
 
+concurrency:
+  group: update-github-projects
+  cancel-in-progress: false
+
 jobs:
   update-projects:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
+
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Update project tables
+        env:
+          GH_TOKEN: ${{ github.token }}
+
         run: |
           python3 <<'PYTHON'
+
           import json
           import urllib.request
+          import urllib.parse
           import html
-          from pathlib import Path
+          import os
 
+          from pathlib import Path
+          from datetime import datetime
+
+          # GitHub account configuration
           username = "mattoctaveus"
-          excluded = {"moctaveus", "mattoctaveus"}
+
+          # Repositories excluded from portfolio
+          excluded = {
+              "moctaveus",
+              "mattoctaveus"
+          }
+
           repositories = {}
           page = 1
 
+          # GitHub API request headers
+          headers = {
+              "User-Agent": "Portfolio-Updater",
+              "Accept": "application/vnd.github+json"
+          }
+
+          token = os.getenv("GH_TOKEN")
+
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          # Retrieve all public repositories
           while True:
+
               url = (
                   f"https://api.github.com/users/{username}/repos"
-                  f"?type=owner&sort=pushed&per_page=100&page={page}"
+                  f"?type=owner"
+                  f"&sort=pushed"
+                  f"&direction=desc"
+                  f"&per_page=100"
+                  f"&page={page}"
               )
 
               request = urllib.request.Request(
                   url,
-                  headers={
-                      "User-Agent": "Portfolio-Updater",
-                      "Accept": "application/vnd.github+json"
-                  }
+                  headers=headers
               )
 
-              with urllib.request.urlopen(request, timeout=30) as response:
+              with urllib.request.urlopen(
+                  request,
+                  timeout=30
+              ) as response:
+
                   batch = json.load(response)
 
               for repo in batch:
+
+                  # Exclude profile repositories
                   if repo["name"].lower() in excluded:
                       continue
-                  if repo["private"] or repo["fork"] or repo["archived"]:
+
+                  # Exclude private, forked and archived projects
+                  if (
+                      repo["private"]
+                      or repo["fork"]
+                      or repo["archived"]
+                  ):
                       continue
 
                   repositories[repo["id"]] = repo
 
+              # Continue until all pages are retrieved
               if len(batch) < 100:
                   break
 
               page += 1
 
+          # Sort projects by latest push activity
+          sorted_repositories = sorted(
+              repositories.values(),
+              key=lambda repo: repo.get("pushed_at") or "",
+              reverse=True
+          )
+
+          print(
+              f"Public projects found: {len(sorted_repositories)}"
+          )
+
+          # Project portfolio table
           projects = [
-              "| Project | Description & Results | Technologies |",
+              "| Project | Description & Results | Primary Language |",
               "| --- | --- | --- |"
           ]
 
+          # Repository activity table
           activity = [
-              "| Project | Latest Commit |",
-              "| --- | --- |"
+              "| Project | Latest Commit | Last Push (UTC) |",
+              "| --- | --- | --- |"
           ]
 
+          # Protect Markdown table formatting
           def clean(value):
-              return html.escape(value).replace("|", "&#124;").replace("\n", " ")
 
-          for repo in repositories.values():
+              return (
+                  html.escape(str(value))
+                  .replace("|", "&#124;")
+                  .replace("[", "&#91;")
+                  .replace("]", "&#93;")
+                  .replace("\r", " ")
+                  .replace("\n", " ")
+              )
+
+          # Format repository dates
+          def format_date(value):
+
+              if not value:
+                  return "Not available"
+
+              date = datetime.fromisoformat(
+                  value.replace("Z", "+00:00")
+              )
+
+              return date.strftime("%Y-%m-%d %H:%M")
+
+          # Generate project and activity rows
+          for repo in sorted_repositories:
+
               name = repo["name"]
               link = repo["html_url"]
-              title = name.replace("-", " ")
+
+              title = clean(
+                  name.replace("-", " ")
+                  .replace("_", " ")
+              )
 
               description = clean(
-                  repo["description"] or "No description provided"
+                  repo["description"]
+                  or "No description provided"
               )
 
               language = clean(
-                  repo["language"] or "Not specified"
+                  repo["language"]
+                  or "Not specified"
+              )
+
+              last_push = format_date(
+                  repo.get("pushed_at")
+              )
+
+              encoded_name = urllib.parse.quote(
+                  name,
+                  safe=""
               )
 
               badge = (
                   f"![Last Commit](https://img.shields.io/"
-                  f"github/last-commit/{username}/{name})"
+                  f"github/last-commit/{username}/"
+                  f"{encoded_name})"
               )
 
               projects.append(
-                  f"| [{title}]({link}) | {description} | {language} |"
+                  f"| [{title}]({link}) "
+                  f"| {description} "
+                  f"| {language} |"
               )
 
               activity.append(
-                  f"| {title} | {badge} |"
+                  f"| [{title}]({link}) "
+                  f"| {badge} "
+                  f"| {last_push} |"
               )
 
-          path = Path("README.md")
-          readme = path.read_text(encoding="utf-8")
+          # Handle empty project lists
+          if not sorted_repositories:
 
+              projects.append(
+                  "| No public projects available | — | — |"
+              )
+
+              activity.append(
+                  "| No activity available | — | — |"
+              )
+
+          # Read profile README
+          path = Path("README.md")
+
+          readme = path.read_text(
+              encoding="utf-8"
+          )
+
+          # Update only the designated README sections
           def update_section(content, section, rows):
+
               start = f"<!-- {section}:START -->"
               end = f"<!-- {section}:END -->"
 
-              if content.count(start) != 1 or content.count(end) != 1:
-                  raise ValueError(f"Missing or duplicate markers: {section}")
+              if (
+                  content.count(start) != 1
+                  or content.count(end) != 1
+              ):
+                  raise ValueError(
+                      f"Missing or duplicate markers: {section}"
+                  )
 
-              before, remaining = content.split(start, 1)
-              _, after = remaining.split(end, 1)
+              start_index = content.index(start)
+              end_index = content.index(end)
+
+              if end_index <= start_index:
+                  raise ValueError(
+                      f"Invalid marker order: {section}"
+                  )
+
+              before = content[:start_index]
+
+              after = content[
+                  end_index + len(end):
+              ]
 
               return (
-                  before + start + "\n\n"
+                  before
+                  + start
+                  + "\n\n"
                   + "\n".join(rows)
-                  + "\n\n" + end + after
+                  + "\n\n"
+                  + end
+                  + after
               )
 
-          readme = update_section(readme, "PROJECTS", projects)
-          readme = update_section(readme, "ACTIVITY", activity)
+          # Update generated tables
+          readme = update_section(
+              readme,
+              "PROJECTS",
+              projects
+          )
 
-          path.write_text(readme, encoding="utf-8")
+          readme = update_section(
+              readme,
+              "ACTIVITY",
+              activity
+          )
+
+          # Save updated profile
+          path.write_text(
+              readme,
+              encoding="utf-8"
+          )
+
+          print("Project tables updated successfully.")
+
           PYTHON
 
       - name: Commit and push changes
         run: |
+
           git config user.name "github-actions[bot]"
+
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add README.md
 
           if git diff --cached --quiet; then
-            echo "Everything is up to date"
+
+            echo "Everything is up to date."
+
           else
+
             git commit -m "Automatically update projects and activity"
-            git push
+
+            git push origin main
+
+            echo "GitHub profile updated successfully."
+
           fi
