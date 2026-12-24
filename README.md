@@ -33,10 +33,10 @@ I am committed to transforming complex data into actionable insights and develop
 
 <!-- PROJECTS:START -->
 
-| Project | Description & Results | Technologies |
+| Project | Description & Results | Primary Language |
 | --- | --- | --- |
 | [MyBudget](https://github.com/mattoctaveus/MyBudget) | **MyBudget – C# Project**  Developed a budget management application using C# to track income, expenses, and savings, manage financial transactions, and improve personal budget planning. | C# |
-| [final_project_01](https://github.com/mattoctaveus/final_project_01) | No description provided | Jupyter Notebook |
+| [final project 01](https://github.com/mattoctaveus/final_project_01) | No description provided | Jupyter Notebook |
 | [desenvolve01.github.io](https://github.com/mattoctaveus/desenvolve01.github.io) | No description provided | Jupyter Notebook |
 | [oneChangeCurso](https://github.com/mattoctaveus/oneChangeCurso) | No description provided | CSS |
 | [aula02.github.io](https://github.com/mattoctaveus/aula02.github.io) | No description provided | JavaScript |
@@ -55,21 +55,21 @@ I am committed to transforming complex data into actionable insights and develop
 
 <!-- ACTIVITY:START -->
 
-| Project | Latest Commit |
-| --- | --- |
-| MyBudget | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/MyBudget) |
-| final_project_01 | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/final_project_01) |
-| desenvolve01.github.io | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/desenvolve01.github.io) |
-| oneChangeCurso | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/oneChangeCurso) |
-| aula02.github.io | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/aula02.github.io) |
-| app planeta completo | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-planeta-completo) |
-| app calculadora completo | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora-completo) |
-| app jogo da velha octa | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-jogo-da-velha-octa) |
-| app calculadora02 | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora02) |
-| app calculadora digital | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora-digital) |
-| project01 app layout | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/project01-app-layout) |
-| projeto carona.github.io | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/projeto-carona.github.io) |
-| projeto carona01 | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/projeto-carona01) |
+| Project | Latest Commit | Last Push (UTC) |
+| --- | --- | --- |
+| [MyBudget](https://github.com/mattoctaveus/MyBudget) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/MyBudget) | 2026-10-30 10:22 |
+| [final project 01](https://github.com/mattoctaveus/final_project_01) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/final_project_01) | 2026-08-13 20:58 |
+| [desenvolve01.github.io](https://github.com/mattoctaveus/desenvolve01.github.io) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/desenvolve01.github.io) | 2025-08-03 16:30 |
+| [oneChangeCurso](https://github.com/mattoctaveus/oneChangeCurso) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/oneChangeCurso) | 2025-02-27 15:30 |
+| [aula02.github.io](https://github.com/mattoctaveus/aula02.github.io) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/aula02.github.io) | 2025-02-04 00:12 |
+| [app planeta completo](https://github.com/mattoctaveus/app-planeta-completo) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-planeta-completo) | 2025-02-04 00:01 |
+| [app calculadora completo](https://github.com/mattoctaveus/app-calculadora-completo) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora-completo) | 2025-01-31 13:17 |
+| [app jogo da velha octa](https://github.com/mattoctaveus/app-jogo-da-velha-octa) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-jogo-da-velha-octa) | 2024-12-14 00:40 |
+| [app calculadora02](https://github.com/mattoctaveus/app-calculadora02) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora02) | 2024-12-12 16:37 |
+| [app calculadora digital](https://github.com/mattoctaveus/app-calculadora-digital) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora-digital) | 2024-12-11 22:55 |
+| [project01 app layout](https://github.com/mattoctaveus/project01-app-layout) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/project01-app-layout) | 2024-12-10 15:22 |
+| [projeto carona.github.io](https://github.com/mattoctaveus/projeto-carona.github.io) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/projeto-carona.github.io) | 2024-12-06 11:14 |
+| [projeto carona01](https://github.com/mattoctaveus/projeto-carona01) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/projeto-carona01) | 2024-12-02 15:36 |
 
 <!-- ACTIVITY:END -->
 
