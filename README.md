@@ -18,63 +18,21 @@ I am committed to transforming complex data into actionable insights and develop
 - **Machine Learning** : Building and evaluating predictive models.
 - **Backend Development** : Developing APIs and application logic.
 - **Full-Stack Development** : Connecting user interfaces, backend services, and databases.
-- **Database Design & Management** :  Organizing, querying, and maintaining data.
+- **Database Design & Management** : Organizing, querying, and maintaining data.
 
-## 🚀 Featured Projects
+## 🚀 Project Portfolio
 
-<!-- FEATURED:START -->
+A collection of public and private software development, data science, machine learning, and application development projects, organized by the most recent repository activity.
 
-| Project | Description & Results | Technologies |
-| --- | --- | --- |
-| [Canadian Fraud and Cybercrime Analysis](https://github.com/mattoctaveus/Canadian-Fraud-And-Cybercrime-Analysis) | Canadian fraud and cybercrime data analysis and dashboard visualization. | Python, ![Language](https://img.shields.io/github/languages/top/mattoctaveus/Canadian-Fraud-And-Cybercrime-Analysis) |
-| [MyBudget](https://github.com/mattoctaveus/MyBudget) | Budget management application for tracking income, expenses, savings, and financial transactions. | C#, ![Language](https://img.shields.io/github/languages/top/mattoctaveus/MyBudget) |
-| [MyBudget – Refactored](https://github.com/mattoctaveus/MyBudget-02-Refactored) | Refactored version of the MyBudget application, focusing on code organization and maintainability. | ![Language](https://img.shields.io/github/languages/top/mattoctaveus/MyBudget-02-Refactored) |
-| [Credit Data Analysis](https://github.com/mattoctaveus/desenvolve01.github.io) | Exploratory data analysis of customer credit information using data processing and visualization techniques. | Python, Pandas, NumPy, Matplotlib, Google Colab |
-| [Invoice Calculator](https://github.com/mattoctaveus/Invoice-calculator) | Application designed to simplify invoice calculations. | ![Language](https://img.shields.io/github/languages/top/mattoctaveus/Invoice-calculator) |
-
-<!-- FEATURED:END -->
-
-## My Projects
+Private repository source code remains access-restricted.
 
 <!-- PROJECTS:START -->
 
-| Project | Description | Primary Language | Last Push (UTC) |
-| --- | --- | --- | --- |
-| [final project 01](https://github.com/mattoctaveus/final_project_01) | No description provided | Jupyter Notebook | 2026-08-13 20:58 |
-| [oneChangeCurso](https://github.com/mattoctaveus/oneChangeCurso) | No description provided | CSS | 2025-02-27 15:30 |
-| [aula02.github.io](https://github.com/mattoctaveus/aula02.github.io) | No description provided | JavaScript | 2025-02-04 00:12 |
-| [app planeta completo](https://github.com/mattoctaveus/app-planeta-completo) | No description provided | Dart | 2025-02-04 00:01 |
-| [app calculadora completo](https://github.com/mattoctaveus/app-calculadora-completo) | No description provided | Dart | 2025-01-31 13:17 |
-| [app jogo da velha octa](https://github.com/mattoctaveus/app-jogo-da-velha-octa) | No description provided | Dart | 2024-12-14 00:40 |
-| [app calculadora02](https://github.com/mattoctaveus/app-calculadora02) | No description provided | Dart | 2024-12-12 16:37 |
-| [app calculadora digital](https://github.com/mattoctaveus/app-calculadora-digital) | No description provided | Dart | 2024-12-11 22:55 |
-| [project01 app layout](https://github.com/mattoctaveus/project01-app-layout) | No description provided | Dart | 2024-12-10 15:22 |
-| [projeto carona.github.io](https://github.com/mattoctaveus/projeto-carona.github.io) | No description provided | Python | 2024-12-06 11:14 |
-| [projeto carona01](https://github.com/mattoctaveus/projeto-carona01) | No description provided | Not specified | 2024-12-02 15:36 |
+| Project | Visibility | Description & Results | Technologies & Languages | Last Push (UTC) |
+| --- | --- | --- | --- | --- |
+| Portfolio will update after the first successful workflow run. | — | — | — | — |
 
 <!-- PROJECTS:END -->
-
-## Latest Project Activity
-
-<!-- ACTIVITY:START -->
-
-| Project | Latest Commit | Last Push (UTC) |
-| --- | --- | --- |
-| [MyBudget](https://github.com/mattoctaveus/MyBudget) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/MyBudget) | 2026-10-30 10:22 |
-| [final project 01](https://github.com/mattoctaveus/final_project_01) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/final_project_01) | 2026-08-13 20:58 |
-| [desenvolve01.github.io](https://github.com/mattoctaveus/desenvolve01.github.io) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/desenvolve01.github.io) | 2025-08-03 16:30 |
-| [oneChangeCurso](https://github.com/mattoctaveus/oneChangeCurso) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/oneChangeCurso) | 2025-02-27 15:30 |
-| [aula02.github.io](https://github.com/mattoctaveus/aula02.github.io) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/aula02.github.io) | 2025-02-04 00:12 |
-| [app planeta completo](https://github.com/mattoctaveus/app-planeta-completo) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-planeta-completo) | 2025-02-04 00:01 |
-| [app calculadora completo](https://github.com/mattoctaveus/app-calculadora-completo) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora-completo) | 2025-01-31 13:17 |
-| [app jogo da velha octa](https://github.com/mattoctaveus/app-jogo-da-velha-octa) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-jogo-da-velha-octa) | 2024-12-14 00:40 |
-| [app calculadora02](https://github.com/mattoctaveus/app-calculadora02) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora02) | 2024-12-12 16:37 |
-| [app calculadora digital](https://github.com/mattoctaveus/app-calculadora-digital) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/app-calculadora-digital) | 2024-12-11 22:55 |
-| [project01 app layout](https://github.com/mattoctaveus/project01-app-layout) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/project01-app-layout) | 2024-12-10 15:22 |
-| [projeto carona.github.io](https://github.com/mattoctaveus/projeto-carona.github.io) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/projeto-carona.github.io) | 2024-12-06 11:14 |
-| [projeto carona01](https://github.com/mattoctaveus/projeto-carona01) | ![Last Commit](https://img.shields.io/github/last-commit/mattoctaveus/projeto-carona01) | 2024-12-02 15:36 |
-
-<!-- ACTIVITY:END -->
 
 ## 🛠️ Technologies & Tools
 
