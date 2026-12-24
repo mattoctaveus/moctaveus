@@ -38,21 +38,19 @@ I am committed to transforming complex data into actionable insights and develop
 
 <!-- PROJECTS:START -->
 
-| Project | Description & Results | Primary Language |
-| --- | --- | --- |
-| [MyBudget](https://github.com/mattoctaveus/MyBudget) | **MyBudget – C# Project**  Developed a budget management application using C# to track income, expenses, and savings, manage financial transactions, and improve personal budget planning. | C# |
-| [final project 01](https://github.com/mattoctaveus/final_project_01) | No description provided | Jupyter Notebook |
-| [desenvolve01.github.io](https://github.com/mattoctaveus/desenvolve01.github.io) | No description provided | Jupyter Notebook |
-| [oneChangeCurso](https://github.com/mattoctaveus/oneChangeCurso) | No description provided | CSS |
-| [aula02.github.io](https://github.com/mattoctaveus/aula02.github.io) | No description provided | JavaScript |
-| [app planeta completo](https://github.com/mattoctaveus/app-planeta-completo) | No description provided | Dart |
-| [app calculadora completo](https://github.com/mattoctaveus/app-calculadora-completo) | No description provided | Dart |
-| [app jogo da velha octa](https://github.com/mattoctaveus/app-jogo-da-velha-octa) | No description provided | Dart |
-| [app calculadora02](https://github.com/mattoctaveus/app-calculadora02) | No description provided | Dart |
-| [app calculadora digital](https://github.com/mattoctaveus/app-calculadora-digital) | No description provided | Dart |
-| [project01 app layout](https://github.com/mattoctaveus/project01-app-layout) | No description provided | Dart |
-| [projeto carona.github.io](https://github.com/mattoctaveus/projeto-carona.github.io) | No description provided | Python |
-| [projeto carona01](https://github.com/mattoctaveus/projeto-carona01) | No description provided | Not specified |
+| Project | Description | Primary Language | Last Push (UTC) |
+| --- | --- | --- | --- |
+| [final project 01](https://github.com/mattoctaveus/final_project_01) | No description provided | Jupyter Notebook | 2026-08-13 20:58 |
+| [oneChangeCurso](https://github.com/mattoctaveus/oneChangeCurso) | No description provided | CSS | 2025-02-27 15:30 |
+| [aula02.github.io](https://github.com/mattoctaveus/aula02.github.io) | No description provided | JavaScript | 2025-02-04 00:12 |
+| [app planeta completo](https://github.com/mattoctaveus/app-planeta-completo) | No description provided | Dart | 2025-02-04 00:01 |
+| [app calculadora completo](https://github.com/mattoctaveus/app-calculadora-completo) | No description provided | Dart | 2025-01-31 13:17 |
+| [app jogo da velha octa](https://github.com/mattoctaveus/app-jogo-da-velha-octa) | No description provided | Dart | 2024-12-14 00:40 |
+| [app calculadora02](https://github.com/mattoctaveus/app-calculadora02) | No description provided | Dart | 2024-12-12 16:37 |
+| [app calculadora digital](https://github.com/mattoctaveus/app-calculadora-digital) | No description provided | Dart | 2024-12-11 22:55 |
+| [project01 app layout](https://github.com/mattoctaveus/project01-app-layout) | No description provided | Dart | 2024-12-10 15:22 |
+| [projeto carona.github.io](https://github.com/mattoctaveus/projeto-carona.github.io) | No description provided | Python | 2024-12-06 11:14 |
+| [projeto carona01](https://github.com/mattoctaveus/projeto-carona01) | No description provided | Not specified | 2024-12-02 15:36 |
 
 <!-- PROJECTS:END -->
 
