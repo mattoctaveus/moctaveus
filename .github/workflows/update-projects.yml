@@ -2,7 +2,6 @@ name: Automatically Update GitHub Projects
 
 on:
   schedule:
-    # Refresh every 15 minutes
     - cron: "7,22,37,52 * * * *"
 
   workflow_dispatch:
@@ -26,8 +25,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+
   update-projects:
+
     runs-on: ubuntu-latest
+
     timeout-minutes: 5
 
     steps:
@@ -37,7 +39,7 @@ jobs:
         with:
           ref: main
 
-      - name: Update project tables
+      - name: Update GitHub portfolio
         env:
           GH_TOKEN: ${{ github.token }}
 
@@ -46,26 +48,108 @@ jobs:
 
           import json
           import urllib.request
-          import urllib.parse
           import html
           import os
+          import re
 
           from pathlib import Path
           from datetime import datetime
 
-          # GitHub account configuration
+          # ==================================================
+          # 1. GITHUB ACCOUNT CONFIGURATION
+          # ==================================================
+
           username = "mattoctaveus"
 
-          # Repositories excluded from portfolio
           excluded = {
               "moctaveus",
               "mattoctaveus"
           }
 
           repositories = {}
+
           page = 1
 
-          # GitHub API request headers
+          # ==================================================
+          # 2. READ PROFILE README
+          # ==================================================
+
+          path = Path("README.md")
+
+          readme = path.read_text(
+              encoding="utf-8"
+          )
+
+          # ==================================================
+          # 3. VALIDATE README MARKERS
+          # ==================================================
+
+          def section_bounds(content, section):
+
+              start = f"<!-- {section}:START -->"
+              end = f"<!-- {section}:END -->"
+
+              if (
+                  content.count(start) != 1
+                  or content.count(end) != 1
+              ):
+                  raise ValueError(
+                      f"Missing or duplicate markers: {section}"
+                  )
+
+              first = content.index(start)
+              last = content.index(end)
+
+              if last <= first:
+                  raise ValueError(
+                      f"Invalid marker order: {section}"
+                  )
+
+              return start, end, first, last
+
+          # ==================================================
+          # 4. DETECT FEATURED PROJECTS
+          # Prevent duplicate project listings
+          # ==================================================
+
+          start, end, first, last = section_bounds(
+              readme,
+              "FEATURED"
+          )
+
+          featured_content = readme[
+              first + len(start):last
+          ]
+
+          pattern = (
+              rf"https://github\.com/"
+              rf"{re.escape(username)}/"
+              rf"([A-Za-z0-9_.-]+)"
+          )
+
+          featured = {
+              name.lower()
+              for name in re.findall(
+                  pattern,
+                  featured_content,
+                  flags=re.IGNORECASE
+              )
+          }
+
+          excluded.update(featured)
+
+          print("Featured projects:")
+
+          for name in sorted(featured):
+              print(f"  {name}")
+
+          # Verify automated section
+          section_bounds(readme, "PROJECTS")
+
+          # ==================================================
+          # 5. CONFIGURE GITHUB API
+          # ==================================================
+
           headers = {
               "User-Agent": "Portfolio-Updater",
               "Accept": "application/vnd.github+json"
@@ -74,9 +158,14 @@ jobs:
           token = os.getenv("GH_TOKEN")
 
           if token:
-              headers["Authorization"] = f"Bearer {token}"
+              headers["Authorization"] = (
+                  f"Bearer {token}"
+              )
 
-          # Retrieve all public repositories
+          # ==================================================
+          # 6. RETRIEVE ALL PUBLIC REPOSITORIES
+          # ==================================================
+
           while True:
 
               url = (
@@ -100,29 +189,83 @@ jobs:
 
                   batch = json.load(response)
 
+              if not isinstance(batch, list):
+
+                  raise ValueError(
+                      "Unexpected GitHub API response."
+                  )
+
+              print(f"Page {page}: {len(batch)} repositories")
+
               for repo in batch:
 
-                  # Exclude profile repositories
-                  if repo["name"].lower() in excluded:
+                  name = repo["name"]
+
+                  print(
+                      f"Detected: {name} | "
+                      f"Last push: {repo.get('pushed_at')}"
+                  )
+
+                  # Exclude featured projects
+                  if name.lower() in featured:
+
+                      print(
+                          f"Skipped {name}: "
+                          "already displayed in Featured Projects"
+                      )
+
                       continue
 
-                  # Exclude private, forked and archived projects
-                  if (
-                      repo["private"]
-                      or repo["fork"]
-                      or repo["archived"]
-                  ):
+                  # Exclude profile repositories
+                  if name.lower() in excluded:
+
+                      print(
+                          f"Skipped {name}: profile repository"
+                      )
+
+                      continue
+
+                  # Exclude private repositories
+                  if repo["private"]:
+
+                      print(
+                          f"Skipped {name}: private repository"
+                      )
+
+                      continue
+
+                  # Exclude forks
+                  if repo["fork"]:
+
+                      print(
+                          f"Skipped {name}: forked repository"
+                      )
+
+                      continue
+
+                  # Exclude archived repositories
+                  if repo["archived"]:
+
+                      print(
+                          f"Skipped {name}: archived repository"
+                      )
+
                       continue
 
                   repositories[repo["id"]] = repo
 
-              # Continue until all pages are retrieved
+                  print(f"Included: {name}")
+
+              # Retrieve additional pages
               if len(batch) < 100:
                   break
 
               page += 1
 
-          # Sort projects by latest push activity
+          # ==================================================
+          # 7. SORT BY LATEST PUSH
+          # ==================================================
+
           sorted_repositories = sorted(
               repositories.values(),
               key=lambda repo: repo.get("pushed_at") or "",
@@ -130,22 +273,14 @@ jobs:
           )
 
           print(
-              f"Public projects found: {len(sorted_repositories)}"
+              f"Total additional projects: "
+              f"{len(sorted_repositories)}"
           )
 
-          # Project portfolio table
-          projects = [
-              "| Project | Description & Results | Primary Language |",
-              "| --- | --- | --- |"
-          ]
+          # ==================================================
+          # 8. CLEAN MARKDOWN CONTENT
+          # ==================================================
 
-          # Repository activity table
-          activity = [
-              "| Project | Latest Commit | Last Push (UTC) |",
-              "| --- | --- | --- |"
-          ]
-
-          # Protect Markdown table formatting
           def clean(value):
 
               return (
@@ -157,7 +292,10 @@ jobs:
                   .replace("\n", " ")
               )
 
-          # Format repository dates
+          # ==================================================
+          # 9. FORMAT ACTIVITY DATES
+          # ==================================================
+
           def format_date(value):
 
               if not value:
@@ -167,17 +305,28 @@ jobs:
                   value.replace("Z", "+00:00")
               )
 
-              return date.strftime("%Y-%m-%d %H:%M")
+              return date.strftime(
+                  "%Y-%m-%d %H:%M"
+              )
 
-          # Generate project and activity rows
+          # ==================================================
+          # 10. GENERATE ONE COMBINED TABLE
+          # ==================================================
+
+          projects = [
+              "| Project | Description | Primary Language | Last Push (UTC) |",
+              "| --- | --- | --- | --- |"
+          ]
+
           for repo in sorted_repositories:
 
               name = repo["name"]
+
               link = repo["html_url"]
 
               title = clean(
                   name.replace("-", " ")
-                  .replace("_", " ")
+                      .replace("_", " ")
               )
 
               description = clean(
@@ -194,73 +343,34 @@ jobs:
                   repo.get("pushed_at")
               )
 
-              encoded_name = urllib.parse.quote(
-                  name,
-                  safe=""
-              )
-
-              badge = (
-                  f"![Last Commit](https://img.shields.io/"
-                  f"github/last-commit/{username}/"
-                  f"{encoded_name})"
-              )
-
               projects.append(
                   f"| [{title}]({link}) "
                   f"| {description} "
-                  f"| {language} |"
-              )
-
-              activity.append(
-                  f"| [{title}]({link}) "
-                  f"| {badge} "
+                  f"| {language} "
                   f"| {last_push} |"
               )
 
-          # Handle empty project lists
           if not sorted_repositories:
 
               projects.append(
-                  "| No public projects available | — | — |"
+                  "| No additional public projects | — | — | — |"
               )
 
-              activity.append(
-                  "| No activity available | — | — |"
-              )
+          # ==================================================
+          # 11. UPDATE AUTOMATED README SECTION
+          # ==================================================
 
-          # Read profile README
-          path = Path("README.md")
-
-          readme = path.read_text(
-              encoding="utf-8"
-          )
-
-          # Update only the designated README sections
           def update_section(content, section, rows):
 
-              start = f"<!-- {section}:START -->"
-              end = f"<!-- {section}:END -->"
+              start, end, first, last = section_bounds(
+                  content,
+                  section
+              )
 
-              if (
-                  content.count(start) != 1
-                  or content.count(end) != 1
-              ):
-                  raise ValueError(
-                      f"Missing or duplicate markers: {section}"
-                  )
-
-              start_index = content.index(start)
-              end_index = content.index(end)
-
-              if end_index <= start_index:
-                  raise ValueError(
-                      f"Invalid marker order: {section}"
-                  )
-
-              before = content[:start_index]
+              before = content[:first]
 
               after = content[
-                  end_index + len(end):
+                  last + len(end):
               ]
 
               return (
@@ -273,30 +383,33 @@ jobs:
                   + after
               )
 
-          # Update generated tables
           readme = update_section(
               readme,
               "PROJECTS",
               projects
           )
 
-          readme = update_section(
-              readme,
-              "ACTIVITY",
-              activity
-          )
+          # ==================================================
+          # 12. SAVE UPDATED README
+          # ==================================================
 
-          # Save updated profile
           path.write_text(
               readme,
               encoding="utf-8"
           )
 
-          print("Project tables updated successfully.")
+          print(
+              "Portfolio updated successfully."
+          )
 
           PYTHON
 
+      # ======================================================
+      # 13. COMMIT AND PUSH CHANGES
+      # ======================================================
+
       - name: Commit and push changes
+
         run: |
 
           git config user.name "github-actions[bot]"
@@ -311,7 +424,7 @@ jobs:
 
           else
 
-            git commit -m "Automatically update projects and activity"
+            git commit -m "Automatically update GitHub portfolio"
 
             git push origin main
 
