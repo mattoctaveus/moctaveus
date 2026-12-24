@@ -7,12 +7,10 @@ on:
   workflow_dispatch:
 
   repository_dispatch:
-    types:
-      - project-updated
+    types: [project-updated]
 
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - ".github/workflows/update-projects.yml"
       - "README.md"
@@ -37,8 +35,7 @@ jobs:
 
       - name: Generate project portfolio
         env:
-          REPO_METADATA_TOKEN: ${{ secrets.REPO_METADATA_TOKEN }}
-          PUBLISH_PRIVATE_METADATA: ${{ vars.PUBLISH_PRIVATE_METADATA }}
+          GH_TOKEN: ${{ github.token }}
 
         run: |
           python3 <<'PYTHON'
@@ -62,97 +59,42 @@ jobs:
               "moctaveus"
           }
 
-          # Validate authentication
-          token = os.environ.get("REPO_METADATA_TOKEN", "")
+          # ================================================
+          # PRIVATE PROJECTS
+          # Add private projects here without a personal token.
+          # Only publish information authorized for public use.
+          # ================================================
 
-          if not token:
-              raise SystemExit(
-                  "Missing REPO_METADATA_TOKEN repository secret."
-              )
+          private_projects = [
+              {
+                  "name": "FinalProjectHumber",
+                  "description": (
+                      "Layered employee and department assignment REST API. "
+                      "31 automated tests and 45 Postman assertions passed."
+                  ),
+                  "technologies": [
+                      "C#",
+                      "ASP.NET Core",
+                      ".NET 10",
+                      "EF Core",
+                      "SQL Server",
+                      "Swagger",
+                      "xUnit",
+                      "Postman"
+                  ],
+                  "pushed_at": "2026-12-24"
+              },
 
-          # Confirm authorization to publish private metadata
-          if os.environ.get(
-              "PUBLISH_PRIVATE_METADATA", ""
-          ).lower() != "true":
+              # Add your other private projects here.
+              #
+              # {
+              #     "name": "YourPrivateProject",
+              #     "description": "Project description.",
+              #     "technologies": ["Python", "SQL"],
+              #     "pushed_at": "2026-12-23"
+              # },
 
-              raise SystemExit(
-                  "Set PUBLISH_PRIVATE_METADATA to true "
-                  "to approve publishing private project metadata."
-              )
-
-          # GitHub API headers
-          headers = {
-              "Authorization": f"Bearer {token}",
-              "Accept": "application/vnd.github+json",
-              "X-GitHub-Api-Version": "2022-11-28",
-              "User-Agent": "Portfolio-Updater"
-          }
-
-          # Secure GitHub API requests
-          def github(path, params=None):
-
-              url = "https://api.github.com" + path
-
-              if params:
-                  url += "?" + urlencode(params)
-
-              request = Request(url, headers=headers)
-
-              try:
-                  with urlopen(
-                      request,
-                      timeout=30
-                  ) as response:
-
-                      return json.load(response)
-
-              except HTTPError as error:
-
-                  raise RuntimeError(
-                      f"GitHub API returned HTTP {error.code}"
-                  ) from None
-
-          # Retrieve all owned public and private repositories
-          repositories = {}
-          page = 1
-
-          while True:
-
-              batch = github("/user/repos", {
-                  "visibility": "all",
-                  "affiliation": "owner",
-                  "sort": "pushed",
-                  "direction": "desc",
-                  "per_page": 100,
-                  "page": page
-              })
-
-              if not isinstance(batch, list):
-                  raise RuntimeError(
-                      "Unexpected GitHub repository response."
-                  )
-
-              for repo in batch:
-
-                  if repo["owner"]["login"].lower() != username.lower():
-                      continue
-
-                  if repo["name"].lower() in excluded:
-                      continue
-
-                  # Prevent duplicate repositories
-                  repositories[repo["id"]] = repo
-
-              if len(batch) < 100:
-                  break
-
-              page += 1
-
-          if not repositories:
-              raise RuntimeError(
-                  "No projects returned. "
-                  "Check token owner and repository permissions."
-              )
+          ]
 
           # Preserve existing project descriptions and technologies
           details = {
@@ -166,15 +108,15 @@ jobs:
 
               "mybudget": (
                   "MyBudget",
-                  "Budget management application for tracking "
-                  "income, expenses, savings, and financial transactions.",
+                  "Budget management application for tracking income, "
+                  "expenses, savings, and financial transactions.",
                   ["C#"]
               ),
 
               "mybudget-02-refactored": (
                   "MyBudget – Refactored",
-                  "Refactored budget management application, "
-                  "focusing on code organization and maintainability.",
+                  "Refactored budget management application focused "
+                  "on code organization and maintainability.",
                   []
               ),
 
@@ -195,26 +137,48 @@ jobs:
                   "Invoice Calculator",
                   "Application designed to simplify invoice calculations.",
                   []
-              ),
-
-              "finalprojecthumber": (
-                  "FinalProjectHumber",
-                  "Layered employee and department assignment REST API. "
-                  "Verified 31 automated tests and 45 Postman assertions passed.",
-                  [
-                      "C#",
-                      "ASP.NET Core",
-                      ".NET 10",
-                      "EF Core",
-                      "SQL Server",
-                      "Swagger",
-                      "xUnit",
-                      "Postman"
-                  ]
               )
           }
 
-          # Protect Markdown formatting
+          # GitHub API configuration
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "Portfolio-Updater"
+          }
+
+          # Use only the built-in GitHub Actions credential.
+          # No Personal Access Token or repository secret required.
+
+          if os.environ.get("GH_TOKEN"):
+              headers["Authorization"] = (
+                  "Bearer " + os.environ["GH_TOKEN"]
+              )
+
+          # GitHub API request function
+          def github(path, params=None):
+
+              url = "https://api.github.com" + path
+
+              if params:
+                  url += "?" + urlencode(params)
+
+              try:
+
+                  with urlopen(
+                      Request(url, headers=headers),
+                      timeout=30
+                  ) as response:
+
+                      return json.load(response)
+
+              except HTTPError as error:
+
+                  raise RuntimeError(
+                      f"GitHub API returned HTTP {error.code}"
+                  ) from None
+
+          # Protect Markdown table formatting
           def clean(value):
 
               text = html.escape(
@@ -238,7 +202,7 @@ jobs:
 
               return text
 
-          # Convert GitHub dates into UTC
+          # Convert dates into UTC
           def parse_date(value):
 
               if not value:
@@ -246,144 +210,242 @@ jobs:
                       tzinfo=timezone.utc
                   )
 
-              return datetime.fromisoformat(
+              value = datetime.fromisoformat(
                   value.replace("Z", "+00:00")
-              ).astimezone(timezone.utc)
+              )
 
-          def format_date(value):
+              if value.tzinfo is None:
+                  value = value.replace(
+                      tzinfo=timezone.utc
+                  )
+
+              return value.astimezone(timezone.utc)
+
+          # Format project dates
+          def date_label(value):
 
               if not value:
                   return "Not available"
+
+              # Preserve manually supplied dates without inventing time
+              if len(value) == 10:
+                  return value
 
               return parse_date(value).strftime(
                   "%Y-%m-%d %H:%M"
               )
 
-          # Sort newest projects first
-          sorted_repos = sorted(
-              repositories.values(),
-              key=lambda repo: parse_date(
-                  repo.get("pushed_at")
+          # Store all public and private projects
+          projects = {}
+
+          # ================================================
+          # REGISTER PRIVATE PROJECTS
+          # ================================================
+
+          for project in private_projects:
+
+              key = project["name"].lower()
+
+              if key in excluded:
+                  continue
+
+              projects[key] = {
+                  "title": project["name"],
+                  "visibility": "🔒 Private",
+                  "description": project["description"],
+                  "tech": project["technologies"],
+                  "pushed_at": project["pushed_at"],
+                  "url": None
+              }
+
+          # ================================================
+          # RETRIEVE PUBLIC PROJECTS AUTOMATICALLY
+          # ================================================
+
+          page = 1
+
+          while True:
+
+              batch = github(
+                  f"/users/{username}/repos",
+                  {
+                      "type": "owner",
+                      "sort": "pushed",
+                      "direction": "desc",
+                      "per_page": 100,
+                      "page": page
+                  }
+              )
+
+              if not isinstance(batch, list):
+
+                  raise RuntimeError(
+                      "Unexpected list response from GitHub."
+                  )
+
+              for repo in batch:
+
+                  name = repo["name"]
+                  key = name.lower()
+
+                  # Exclude profile and inaccessible repositories
+                  if key in excluded or repo.get("private"):
+                      continue
+
+                  if repo["owner"]["login"].lower() != username.lower():
+                      continue
+
+                  # If a registered private repository becomes public,
+                  # its public information replaces the manual entry.
+
+                  manual = projects.get(key, {})
+
+                  title, fallback, known_tech = details.get(
+                      key,
+                      (name, "", [])
+                  )
+
+                  technologies = (
+                      list(known_tech)
+                      + list(manual.get("tech", []))
+                  )
+
+                  encoded_name = quote(name, safe="")
+
+                  # Retrieve programming languages
+                  try:
+
+                      languages = github(
+                          f"/repos/{username}/{encoded_name}/languages"
+                      )
+
+                      if isinstance(languages, dict):
+
+                          technologies.extend(
+                              sorted(
+                                  languages,
+                                  key=languages.get,
+                                  reverse=True
+                              )
+                          )
+
+                  except RuntimeError:
+
+                      # Preserve existing technologies when unavailable
+                      pass
+
+                  # Include primary programming language
+                  if repo.get("language"):
+                      technologies.append(repo["language"])
+
+                  # Repository visibility
+                  visibility = "🌐 Public"
+
+                  if repo.get("fork"):
+                      visibility += " · Fork"
+
+                  if repo.get("archived"):
+                      visibility += " · Archived"
+
+                  # Register public repository
+                  # Dictionary keys prevent duplicate projects
+                  projects[key] = {
+
+                      "title": title,
+
+                      "visibility": visibility,
+
+                      "description": (
+                          repo.get("description")
+                          or manual.get("description")
+                          or fallback
+                          or "Description not provided"
+                      ),
+
+                      "tech": technologies,
+
+                      "pushed_at": repo.get("pushed_at"),
+
+                      "url": (
+                          f"https://github.com/"
+                          f"{username}/{encoded_name}"
+                      )
+                  }
+
+              # Continue until all pages have been retrieved
+              if len(batch) < 100:
+                  break
+
+              page += 1
+
+          # ================================================
+          # SORT PROJECTS BY MOST RECENT ACTIVITY
+          # ================================================
+
+          ordered = sorted(
+              projects.values(),
+              key=lambda item: parse_date(
+                  item["pushed_at"]
               ),
               reverse=True
           )
 
-          # Create one professional portfolio table
+          # ================================================
+          # GENERATE ONE PROFESSIONAL PORTFOLIO TABLE
+          # ================================================
+
           rows = [
               "| Project | Visibility | Description & Results | Technologies & Languages | Last Push (UTC) |",
               "| --- | --- | --- | --- | --- |"
           ]
 
-          counts = {
-              "Public": 0,
-              "Private": 0
-          }
+          for project in ordered:
 
-          language_fallbacks = 0
+              title = clean(project["title"])
 
-          for repo in sorted_repos:
+              # Public projects are clickable.
+              # Private projects are displayed as plain text.
 
-              name = repo["name"]
-              name_key = name.lower()
+              if project["url"]:
 
-              title, fallback_description, known_tech = details.get(
-                  name_key,
-                  (name, "", [])
-              )
-
-              description = (
-                  repo.get("description")
-                  or fallback_description
-                  or "Description not provided"
-              )
-
-              # Identify repository visibility
-              private = bool(repo.get("private"))
-
-              visibility = "Private" if private else "Public"
-
-              counts[visibility] += 1
-
-              visibility_label = (
-                  "🔒 Private"
-                  if private
-                  else "🌐 Public"
-              )
-
-              if repo.get("fork"):
-                  visibility_label += " · Fork"
-
-              if repo.get("archived"):
-                  visibility_label += " · Archived"
-
-              encoded_name = quote(name, safe="")
-
-              # Private repositories have no public clickable link
-              project_cell = clean(title)
-
-              # Public repositories remain clickable
-              if not private:
-
-                  project_cell = (
-                      f"[{project_cell}]"
-                      f"(https://github.com/{username}/{encoded_name})"
+                  title = (
+                      f'[{title}]({project["url"]})'
                   )
-
-              # Retrieve actual repository languages
-              tech = list(known_tech)
-
-              try:
-
-                  languages = github(
-                      f"/repos/{username}/{encoded_name}/languages"
-                  )
-
-                  if not isinstance(languages, dict):
-                      raise RuntimeError(
-                          "Unexpected language response."
-                      )
-
-                  tech.extend(
-                      sorted(
-                          languages,
-                          key=languages.get,
-                          reverse=True
-                      )
-                  )
-
-              except RuntimeError:
-
-                  language_fallbacks += 1
-
-              # Primary programming language fallback
-              if repo.get("language"):
-                  tech.append(repo["language"])
 
               # Prevent duplicate technologies
-              unique_tech = {}
+              unique = {}
 
-              for technology in tech:
+              for technology in project["tech"]:
 
-                  unique_tech.setdefault(
+                  unique.setdefault(
                       technology.casefold(),
                       technology
                   )
 
-              technology_cell = (
-                  ", ".join(unique_tech.values())
+              tech = (
+                  ", ".join(unique.values())
                   or "Not specified"
               )
 
-              # Add repository to the portfolio table
+              # Add project to the table
               rows.append(
-                  f"| {project_cell} "
-                  f"| {clean(visibility_label)} "
-                  f"| {clean(description)} "
-                  f"| {clean(technology_cell)} "
-                  f"| {format_date(repo.get('pushed_at'))} |"
+                  f"| {title} "
+                  f"| {clean(project['visibility'])} "
+                  f"| {clean(project['description'])} "
+                  f"| {clean(tech)} "
+                  f"| {date_label(project['pushed_at'])} |"
               )
 
-          # Read profile README
+          if not ordered:
+
+              rows.append(
+                  "| No projects available | — | — | — | — |"
+              )
+
+          # ================================================
+          # UPDATE README WITHOUT CHANGING OTHER SECTIONS
+          # ================================================
+
           path = Path("README.md")
 
           readme = path.read_text(
@@ -393,8 +455,11 @@ jobs:
           start = "<!-- PROJECTS:START -->"
           end = "<!-- PROJECTS:END -->"
 
-          # Validate README markers
-          if readme.count(start) != 1 or readme.count(end) != 1:
+          # Validate portfolio markers
+          if (
+              readme.count(start) != 1
+              or readme.count(end) != 1
+          ):
 
               raise ValueError(
                   "Missing or duplicate PROJECTS markers."
@@ -409,27 +474,34 @@ jobs:
                   "Invalid PROJECTS marker order."
               )
 
-          # Update only the project portfolio section
-          updated = (
+          # Replace only the portfolio table
+          path.write_text(
               readme[:first]
               + start
               + "\n\n"
               + "\n".join(rows)
               + "\n\n"
               + end
-              + readme[last + len(end):]
-          )
-
-          path.write_text(
-              updated,
+              + readme[last + len(end):],
               encoding="utf-8"
           )
 
-          # Display execution results without exposing credentials
-          print(f"Public projects: {counts['Public']}")
-          print(f"Private projects: {counts['Private']}")
-          print(f"Total projects: {len(sorted_repos)}")
-          print(f"Language lookup fallbacks: {language_fallbacks}")
+          # ================================================
+          # DISPLAY WORKFLOW RESULTS
+          # ================================================
+
+          public_count = sum(
+              item["visibility"].startswith("🌐 Public")
+              for item in ordered
+          )
+
+          private_count = (
+              len(ordered) - public_count
+          )
+
+          print(f"Public projects: {public_count}")
+          print(f"Private projects: {private_count}")
+          print(f"Total projects: {len(ordered)}")
 
           print("Project portfolio generated successfully.")
 
@@ -450,7 +522,7 @@ jobs:
 
           else
 
-            git commit -m "Automatically update GitHub project portfolio"
+            git commit -m "Automatically update GitHub portfolio"
 
             git push origin main
 
