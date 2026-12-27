@@ -149,3 +149,11 @@ Private repository source code remains access-restricted.
 <!-- Language statistics reflect code volume across public non-fork repositories, not proficiency. -->
 
 [Explore my repositories →](https://github.com/mattoctaveus?tab=repositories)
+
+## 🤝 Let's Connect
+
+Interested in discussing **data science, machine learning, or web development**?
+
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:matt.octaveus@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/matthieu-o-55a7811ba/)
+[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/1307036529104781352)
