@@ -605,6 +605,55 @@ jobs:
           PYTHON
 
       # ================================================
+      # GENERATE GITHUB STATISTICS
+      # ================================================
+
+      - name: Create profile directory
+        run: mkdir -p profile
+
+      - name: Generate GitHub Stats
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          card: stats
+          options: username=mattoctaveus&show_icons=true&include_all_commits=true&theme=github_dark&hide_border=true
+          path: profile/stats.svg
+          token: ${{ github.token }}
+
+      - name: Generate Top Languages
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          card: top-langs
+          options: username=mattoctaveus&layout=compact&langs_count=8&theme=github_dark&hide_border=true
+          path: profile/top-langs.svg
+          token: ${{ github.token }}
+
+      - name: Correct README statistics images
+        run: |
+          python3 <<'PYTHON'
+
+          import re
+          from pathlib import Path
+
+          path = Path("README.md")
+          readme = path.read_text(encoding="utf-8")
+
+          readme = re.sub(
+              r"https://github-readme-stats\.vercel\.app/api/top-langs/?\?[^)\s]+",
+              "./profile/top-langs.svg",
+              readme
+          )
+
+          readme = re.sub(
+              r"https://github-readme-stats\.vercel\.app/api/?\?[^)\s]+",
+              "./profile/stats.svg",
+              readme
+          )
+
+          path.write_text(readme, encoding="utf-8")
+
+          PYTHON
+
+      # ================================================
       # 13. COMMIT AND PUSH README CHANGES
       # ================================================
 
@@ -615,7 +664,7 @@ jobs:
 
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add README.md
+          git add README.md profile/stats.svg profile/top-langs.svg
 
           if git diff --cached --quiet; then
 
