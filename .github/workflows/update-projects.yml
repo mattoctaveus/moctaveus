@@ -557,6 +557,27 @@ jobs:
               encoding="utf-8"
           )
 
+          # Automatically update the contribution streak year
+          import re
+
+          current_year = str(datetime.now(timezone.utc).year)
+
+          readme = path.read_text(encoding="utf-8")
+
+          readme = re.sub(
+              r"(### 🔥 Contribution Streak — )\d{4}",
+              lambda match: match.group(1) + current_year,
+              readme
+          )
+
+          readme = re.sub(
+              r"(streak-stats\.demolab\.com/\?user=mattoctaveus&starting_year=)\d{4}",
+              lambda match: match.group(1) + current_year,
+              readme
+          )
+
+          path.write_text(readme, encoding="utf-8")
+
           # ================================================
           # 12. DISPLAY EXECUTION SUMMARY
           # ================================================
