@@ -130,21 +130,21 @@ Private repository source code remains access-restricted.
 
 ## 📊 GitHub Activity
 
-### ⭐ GitHub Stats — All Time
+### ⭐ GitHub Stats
 
-![Matthieu's GitHub Stats](./profile/stats.svg)
+![Matthieu's GitHub Stats](https://github-readme-stats.vercel.app/api?username=mattoctaveus&show_icons=true&include_all_commits=true&theme=github_dark&hide_border=true)
 
-### 🔥 Contribution Streak — Current Year
+### 🔥 Contribution Streak — 2026
 
-![Current Year Streak](./profile/streak-current-year.svg)
+[![Current Year Streak](https://streak-stats.demolab.com/?user=mattoctaveus&starting_year=2026&theme=github-dark-blue&hide_border=true)](https://github.com/DenverCoder1/github-readme-streak-stats)
 
 ### 🏆 Contribution Streak — All Time
 
-![All-Time Streak](./profile/streak-all-time.svg)
+[![All-Time Streak](https://streak-stats.demolab.com/?user=mattoctaveus&theme=github-dark-blue&hide_border=true)](https://github.com/DenverCoder1/github-readme-streak-stats)
 
-### 💻 Languages Across My Public Repositories
+### 💻 Languages Across My Repositories
 
-![Top Languages](./profile/top-langs.svg)
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=mattoctaveus&layout=compact&langs_count=8&theme=github_dark&hide_border=true)
 
 <!-- Language statistics reflect repository code, not proficiency. -->
 
