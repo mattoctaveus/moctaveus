@@ -132,7 +132,7 @@ Private repository source code remains access-restricted.
 
 ### ⭐ GitHub Stats
 
-![Matthieu's GitHub Stats](https://github-readme-stats.vercel.app/api?username=mattoctaveus&show_icons=true&include_all_commits=true&theme=github_dark&hide_border=true)
+![Matthieu's GitHub Stats](./profile/stats.svg)
 
 ### 🔥 Contribution Streak — 2026
 
@@ -144,7 +144,7 @@ Private repository source code remains access-restricted.
 
 ### 💻 Languages Across My Repositories
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=mattoctaveus&layout=compact&langs_count=8&theme=github_dark&hide_border=true)
+![Top Languages](./profile/top-langs.svg)
 
 <!-- Language statistics reflect repository code, not proficiency. -->
 
