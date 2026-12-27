@@ -149,8 +149,3 @@ Private repository source code remains access-restricted.
 <!-- Language statistics reflect code volume across public non-fork repositories, not proficiency. -->
 
 [Explore my repositories →](https://github.com/mattoctaveus?tab=repositories)
-## 🤝 Let's Connect
-
-Interested in discussing **data science, machine learning, or web development**?
-
-Reach out through [email](mailto:matt.octaveus@gmail.com), [LinkedIn](https://www.linkedin.com/in/matthieu-o-55a7811ba/), or [Discord](https://discord.com/users/1307036529104781352).
