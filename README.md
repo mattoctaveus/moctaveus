@@ -134,7 +134,7 @@ Private repository source code remains access-restricted.
 
 ![Matthieu's GitHub Stats](./profile/stats.svg)
 
-### 🔥 Contribution Streak — 2026
+### 🔥 Contribution Streak — 2027
 
 [![Current Year Streak](https://streak-stats.demolab.com/?user=mattoctaveus&starting_year=2026&theme=github-dark-blue&hide_border=true)](https://github.com/DenverCoder1/github-readme-streak-stats)
 
