@@ -130,17 +130,21 @@ Private repository source code remains access-restricted.
 
 ## 📊 GitHub Activity
 
-### ⭐ GitHub Stats
+### ⭐ GitHub Stats — All Time
 
-![Matthieu's GitHub Stats](https://github-readme-stats.vercel.app/api?username=mattoctaveus&show_icons=true&theme=github_dark&hide_border=true)
+![Matthieu's GitHub Stats](./profile/stats.svg)
 
-### 🔥 Contribution Streak
+### 🔥 Contribution Streak — Current Year
 
-[![GitHub Streak](https://streak-stats.demolab.com/?user=mattoctaveus&theme=github-dark-blue&hide_border=true)](https://github.com/DenverCoder1/github-readme-streak-stats)
+![Current Year Streak](./profile/streak-current-year.svg)
 
-### 💻 Languages Across My Repositories
+### 🏆 Contribution Streak — All Time
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=mattoctaveus&layout=compact&theme=github_dark&hide_border=true)
+![All-Time Streak](./profile/streak-all-time.svg)
+
+### 💻 Languages Across My Public Repositories
+
+![Top Languages](./profile/top-langs.svg)
 
 <!-- Language statistics reflect repository code, not proficiency. -->
 
