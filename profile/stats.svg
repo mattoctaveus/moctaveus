@@ -1,15 +1,18 @@
-
-    <svg width="576.5"  height="120" viewBox="0 0 576.5 120" fill="#0D1117" xmlns="http://www.w3.org/2000/svg">
-    <style>
-    .text { font: 600 16px 'Segoe UI', Ubuntu, Sans-Serif; fill: #58A6FF }
-    .small { font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #C3D1D9 }
-    .gray { fill: #858585 }
-    </style>
-    <rect x="0.5" y="0.5" width="575.5" height="99%" rx="4.5" fill="#0D1117" stroke="#e4e2e2"/>
-    <text x="25" y="45" class="text">Something went wrong! file an issue at https://tiny.one/readme-stats</text>
-    <text data-testid="message" x="25" y="55" class="text small">
-      <tspan x="25" dy="18">Resource not accessible by integration</tspan>
-      <tspan x="25" dy="18" class="gray">OK</tspan>
-    </text>
-    </svg>
-  
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="280" viewBox="0 0 500 280">
+<rect width="500" height="280" rx="8" fill="#0d1117"/>
+<text x="20" y="32" fill="#58a6ff" font-size="19" font-family="sans-serif" font-weight="bold">Matthieu&#x27;s GitHub Stats</text>
+<text x="20" y="65" fill="#e6edf3" font-size="13" font-family="sans-serif">Public repositories</text>
+<text x="480" y="65" text-anchor="end" fill="#58a6ff" font-size="13" font-family="sans-serif">14</text>
+<text x="20" y="95" fill="#e6edf3" font-size="13" font-family="sans-serif">Total stars earned</text>
+<text x="480" y="95" text-anchor="end" fill="#58a6ff" font-size="13" font-family="sans-serif">0</text>
+<text x="20" y="125" fill="#e6edf3" font-size="13" font-family="sans-serif">Total forks</text>
+<text x="480" y="125" text-anchor="end" fill="#58a6ff" font-size="13" font-family="sans-serif">0</text>
+<text x="20" y="155" fill="#e6edf3" font-size="13" font-family="sans-serif">Followers</text>
+<text x="480" y="155" text-anchor="end" fill="#58a6ff" font-size="13" font-family="sans-serif">0</text>
+<text x="20" y="185" fill="#e6edf3" font-size="13" font-family="sans-serif">Indexed public commits</text>
+<text x="480" y="185" text-anchor="end" fill="#58a6ff" font-size="13" font-family="sans-serif">167</text>
+<text x="20" y="215" fill="#e6edf3" font-size="13" font-family="sans-serif">Public pull requests</text>
+<text x="480" y="215" text-anchor="end" fill="#58a6ff" font-size="13" font-family="sans-serif">0</text>
+<text x="20" y="245" fill="#e6edf3" font-size="13" font-family="sans-serif">Public issues created</text>
+<text x="480" y="245" text-anchor="end" fill="#58a6ff" font-size="13" font-family="sans-serif">0</text>
+</svg>
