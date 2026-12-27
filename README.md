@@ -142,14 +142,13 @@ Private repository source code remains access-restricted.
 
 [![All-Time Streak](https://streak-stats.demolab.com/?user=mattoctaveus&theme=github-dark-blue&hide_border=true)](https://github.com/DenverCoder1/github-readme-streak-stats)
 
-### 💻 Languages Across My Repositories
+### 💻 Most Used Languages on GitHub
 
-![Top Languages](./profile/top-langs.svg)
+![Most Used Languages on GitHub](./profile/top-langs.svg)
 
-<!-- Language statistics reflect repository code, not proficiency. -->
+<!-- Language statistics reflect code volume across public non-fork repositories, not proficiency. -->
 
 [Explore my repositories →](https://github.com/mattoctaveus?tab=repositories)
-
 ## 🤝 Let's Connect
 
 Interested in discussing **data science, machine learning, or web development**?
